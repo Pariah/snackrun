@@ -1,5 +1,6 @@
 -- The Snackrun tab along the bottom of the Auction House (after Buy / Sell / Auctions) and the panel it shows:
--- a left rail (who we shop for, profile, spec, weapons, level, scan) and the list (sections, rows, cost to fill).
+-- a left rail (filter, who we shop for, profile, spec, weapons, level, scan) and the list (sections, rows, cost to
+-- fill). A row click buys that item (Core/Buy.lua, UI/Buy.lua); right-click has Find in Buy for Blizzard's tab.
 -- Tab pattern after LibAHTab (written fresh, no library): a display-mode tab button, SetDisplayMode({}) to clear
 -- Blizzard's panels, and a hooksecurefunc on SetDisplayMode so any Blizzard tab hides ours again.
 local ADDON, SR = ...
@@ -17,7 +18,7 @@ local P -- the panel
 local version = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")
 
 --------------------------------------------------------------------------------
--- Buying: hand the item to Blizzard's own Buy tab. No purchase call ever comes from Snackrun.
+-- Find in Buy: hand the item to Blizzard's own Buy tab (a name search, so similar items show too).
 --------------------------------------------------------------------------------
 function SR.FindInBuy(id)
     local name = SR.ItemInfo(id)
@@ -155,11 +156,20 @@ local function NewRow(parent)
         GameTooltip:SetOwner(self, "ANCHOR_NONE")
         GameTooltip:SetPoint("TOPLEFT", self, "TOPRIGHT", 8, 0)
         GameTooltip:SetItemByID(self.data.id)
+        local d = self.data
+        if d.coming > 0 then
+            local r, g, b = T.RGBA(C.accent)
+            GameTooltip:AddLine(("%d bought, on the way. Check your mailbox."):format(d.coming), r, g, b)
+        end
+        local need = d.want - d.bags - d.coming
+        local r, g, b = T.RGBA(C.dim)
+        GameTooltip:AddLine(need > 0 and ("Click to buy %d. Right-click for more."):format(need) or "Right-click for more.", r, g, b)
         GameTooltip:Show()
     end)
     r:SetScript("OnLeave", function(self) self.hover:Hide(); GameTooltip:Hide() end)
     r:SetScript("OnClick", function(self, button)
-        if button == "RightButton" then OpenRowMenu(self) else SR.FindInBuy(self.data.id) end
+        local d = self.data
+        if button == "RightButton" then OpenRowMenu(self) else SR.Buy(d.id, d.want, d.dim and "dim" or d.alt and "alt" or nil) end
     end)
     return r
 end
@@ -214,9 +224,10 @@ local function PaintRow(r, d, striped, prices)
     local prefix = d.dim and "outclassed" or d.alt and "alternative"
     r.sub:SetText(prefix and (T.Code(C.quiet) .. prefix .. " ·|r " .. fx) or fx)
 
-    r.bags:SetText(tostring(d.bags))
-    local low = not d.dim and d.want > 0 and d.bags < d.want
-    r.bags:SetTextColor(T.RGBA(low and C.low or d.bags == 0 and C.disabled or C.quiet))
+    -- Bought but not in the bags yet (AH mail) shows as "+n" in green and counts toward the Want.
+    r.bags:SetText(tostring(d.bags) .. (d.coming > 0 and (T.Code(C.accent) .. "+" .. d.coming .. "|r") or ""))
+    local low = not d.dim and d.want > 0 and d.bags + d.coming < d.want
+    r.bags:SetTextColor(T.RGBA(low and C.low or d.bags + d.coming == 0 and C.disabled or C.quiet))
     r.want:SetValue(d.want, d.wantSet and not d.dim)
 
     local p = prices[d.id]
@@ -373,6 +384,11 @@ function Panel:RefreshFoot(list)
     if unknown > 0 and newest then scanned = scanned .. (" · %d without a price"):format(unknown) end
     self.scanned:SetText(scanned)
     self.scanBtn.count:SetText(tostring(#SR.ScanIDs(list)))
+    -- Outclassed tiers you still carry: hidden unless asked for.
+    local out = self.outBtn
+    out:SetShown(list.profile == "auto" and list.hidden + list.dimmed > 0)
+    out.text:SetText((list.hidden > 0 and ("Show %d outclassed"):format(list.hidden) or "Hide outclassed"):upper())
+    out:SetWidth(math.ceil(out.text:GetStringWidth()) + 2)
 end
 
 function Panel:OnScan(done, total, running)
@@ -520,6 +536,13 @@ local function Build(AHF)
 
     local x, inner = 14, RAIL_W - 28
     local y = -(BRAND_H + 12)
+    -- The filter sits at the top of the rail: in the list header it covered the subtitle.
+    P.search = W.Field(rail, inner, "Filter", "Search", function(text)
+        P.filter = strtrim(text):lower()
+        P:Refresh()
+    end)
+    P.search:SetPoint("TOPLEFT", x, y)
+    y = y - 28 - 14
     local eyebrow = Caps(rail, "Shopping for", 9)
     eyebrow:SetPoint("TOPLEFT", x, y)
     P.reset = CreateFrame("Button", nil, rail)
@@ -643,12 +666,7 @@ local function Build(AHF)
     P.title:SetPoint("TOPLEFT", PAD, -14)
     P.subtitle = T.Text(head, "medium", 11.5, C.quiet)
     P.subtitle:SetPoint("TOPLEFT", P.title, "BOTTOMLEFT", 0, -4)
-    P.subtitle:SetPoint("RIGHT", head, "RIGHT", -180, 0)
-    local search = W.Field(head, 150, "Filter", "Search", function(text)
-        P.filter = strtrim(text):lower()
-        P:Refresh()
-    end)
-    search:SetPoint("RIGHT", -PAD, 0)
+    P.subtitle:SetPoint("RIGHT", head, "RIGHT", -PAD, 0)
 
     local cols = CreateFrame("Frame", nil, main)
     cols:SetPoint("TOPLEFT", head, "BOTTOMLEFT")
@@ -678,6 +696,20 @@ local function Build(AHF)
     P.total:SetJustifyH("RIGHT")
     local tl = Caps(mfoot, "To fill list", 8.5)
     tl:SetPoint("RIGHT", P.total, "LEFT", -10, 0)
+    P.outBtn = CreateFrame("Button", nil, mfoot)
+    P.outBtn:SetHeight(20)
+    P.outBtn:SetPoint("LEFT", P.scanned, "RIGHT", 14, 0)
+    P.outBtn.text = Caps(P.outBtn, "", 8.5, C.quiet)
+    P.outBtn.text:SetPoint("LEFT")
+    P.outBtn:SetScript("OnClick", function()
+        SR.char.showOutclassed = not SR.char.showOutclassed
+        SR.Notify("list")
+    end)
+    P.outBtn:SetScript("OnEnter", function(self)
+        self.text:SetTextColor(T.RGBA(C.accent))
+        W.Tip(self, "Older tiers you still carry. Shown dimmed with Want 0, never counted in the cost to fill.")
+    end)
+    P.outBtn:SetScript("OnLeave", function(self) self.text:SetTextColor(T.RGBA(C.quiet)); GameTooltip:Hide() end)
 
     P.scroll = W.Scroll(main)
     P.scroll:SetPoint("TOPLEFT", cols, "BOTTOMLEFT", 0, 0)
@@ -694,6 +726,7 @@ local function Build(AHF)
     end)
     P:SetScript("OnHide", function()
         SR.PauseScan(true)
+        SR.CloseBuy()
         W.CloseMenu()
     end)
     P:Hide()

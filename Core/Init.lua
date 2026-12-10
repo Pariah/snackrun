@@ -58,6 +58,8 @@ SR.On("ADDON_LOADED", function(_, name)
         spec = nil,        -- spec key override; nil follows the talent trees
         weapons = nil,     -- "blade" | "blunt" | "both" override; nil follows the gear
         level = nil,       -- level override; nil = player level rounded up to 5
+        showOutclassed = false, -- Auto: list outclassed tiers you still carry (dimmed, Want 0)
+        incoming = {},     -- [itemID] = { n, base, t }: bought here, not in the bags yet (AH mail); see Core/Buy.lua
     })
     SR.db, SR.char = SnackrunDB, SnackrunCharDB
     -- A profile deleted elsewhere (or a hand-edited save) falls back to Auto.

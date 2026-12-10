@@ -1,13 +1,14 @@
 -- AH price scan: one SendSearchQuery per item, one in flight at a time, gated on the throttle system.
 -- Pattern from _dev/research/ah-api.md (the one proven on Forever): wait for the item key info to be cached first
 -- (searches for uncached keys are silently ignored), read the cheapest tier, retry on silence, give up after 2.
--- It only runs while the Snackrun tab is showing; leaving the tab pauses it, closing the AH stops it.
+-- It only runs while the Snackrun tab is showing; leaving the tab pauses it, closing the AH stops it, and a purchase
+-- in progress holds it (SR.HoldScan) so the two never talk over each other.
 local _, SR = ...
 
 local AH = C_AuctionHouse
 local ANSWER_TIMEOUT, INFO_TIMEOUT, MAX_RETRY = 3, 5, 2
 
-local S = { queue = {}, i = 0, running = false, paused = false }
+local S = { queue = {}, i = 0, running = false, paused = false, hold = false }
 SR.scan = S
 
 local function Sorts()
@@ -34,11 +35,13 @@ local function Next()
     Send()
 end
 
-local function Record(price, qty)
-    local p = SR.Prices()
-    p[S.cur] = { p = price, q = qty or 0, t = time() }
-    SR.Notify("prices", S.cur)
+-- Lowest unit price (nil = not listed) and how many are listed, stamped now. The buy dialog records here too.
+function SR.RecordPrice(id, price, qty)
+    SR.Prices()[id] = { p = price, q = qty or 0, t = time() }
+    SR.Notify("prices", id)
 end
+
+local function Record(price, qty) SR.RecordPrice(S.cur, price, qty) end
 
 local function Retry()
     S.retries = S.retries + 1
@@ -50,7 +53,7 @@ local function Retry()
 end
 
 Send = function()
-    if not S.running or S.paused or not S.cur then return end
+    if not S.running or S.paused or S.hold or not S.cur then return end
     if not AH.IsThrottledMessageSystemReady() then
         S.state = "throttle" -- resumes on AUCTION_HOUSE_THROTTLED_SYSTEM_READY
         return
@@ -82,9 +85,14 @@ function SR.PauseScan(on)
     if not on and S.running and S.state ~= "sent" then Send() end
 end
 
+function SR.HoldScan(on)
+    S.hold = on and true or false
+    if not on and S.running and S.state ~= "sent" then Send() end
+end
+
 -- Watchdog: no answer in time means retry.
 C_Timer.NewTicker(0.25, function()
-    if not S.running or S.paused then return end
+    if not S.running or S.paused or S.hold then return end
     local wait = S.state == "sent" and ANSWER_TIMEOUT or S.state == "info" and INFO_TIMEOUT
     if wait and GetTime() - S.sentAt > wait then Retry() end
 end)

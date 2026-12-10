@@ -4,7 +4,8 @@
 --   2. one-at-a-time slots (Well Fed, flasks, drunk) only show for a CORE want
 --   3. class and weapon restrictions apply; items above the slider level are left out
 --   4. in a `line`, the best tier usable at the slider level wins; lower tiers are "outclassed": dimmed with Want 0,
---      and only listed while you still carry some (an empty outclassed tier is noise)
+--      only kept while you still carry some (an empty outclassed tier is noise), and hidden unless the player turns
+--      on "show outclassed" (SR.char.showOutclassed)
 -- Custom profiles show exactly their items: no rules, no dimming. Items above your real level get "AT nn" either way.
 local _, SR = ...
 
@@ -106,12 +107,13 @@ local function Row(id, ctx, wants)
     local item = SR.ITEMS[id]
     local want, set = SR.Want(id)
     local lvl = item.lvl or 1
+    local bags = SR.BagCount(id)
     return {
         id = id, item = item, sec = item.sec,
         core = wants and SR.Match(item, wants) == true or false,
         new = id >= 200000,
         at = lvl > ctx.realLevel and lvl or nil,
-        bags = SR.BagCount(id), want = want, wantSet = set,
+        bags = bags, coming = SR.Incoming(id, bags), want = want, wantSet = set,
     }
 end
 
@@ -214,12 +216,21 @@ function SR.BuildList()
     local ctx = SR.Context()
     local profile = SR.char.profile
     local rows = profile == "auto" and (ctx.supported and SR.BuildAuto(ctx) or {}) or SR.BuildProfile(ctx, profile)
+    local hidden = 0
+    if profile == "auto" and not SR.char.showOutclassed then
+        local keep = {}
+        for _, r in ipairs(rows) do
+            if r.dim then hidden = hidden + 1 else keep[#keep + 1] = r end
+        end
+        rows = keep
+    end
     local bySec = {}
     for _, r in ipairs(rows) do
         bySec[r.sec] = bySec[r.sec] or {}
         table.insert(bySec[r.sec], r)
     end
-    local list = { ctx = ctx, profile = profile, sections = {}, count = 0, unlock = 0, dimmed = 0 }
+    -- dimmed: outclassed rows shown; hidden: outclassed rows left out because "show outclassed" is off
+    local list = { ctx = ctx, profile = profile, sections = {}, count = 0, unlock = 0, dimmed = 0, hidden = hidden }
     for _, s in ipairs(SR.SECTIONS) do
         local secRows = bySec[s.key]
         if secRows then
@@ -235,12 +246,13 @@ function SR.BuildList()
     return list
 end
 
--- Cost to fill: (Want - Bags) x lowest unit price, over live rows. Also counts rows with no known price.
+-- Cost to fill: (Want - Bags - bought but not arrived) x lowest unit price, over live rows. Also counts rows with no
+-- known price.
 function SR.CostToFill(list)
     local prices, total, unknown = SR.Prices(), 0, 0
     for _, s in ipairs(list.sections) do
         for _, r in ipairs(s.rows) do
-            local need = r.want - r.bags
+            local need = r.want - r.bags - r.coming
             if not r.dim and need > 0 then
                 local p = prices[r.id]
                 if p and p.p then total = total + need * p.p else unknown = unknown + 1 end

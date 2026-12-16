@@ -128,7 +128,27 @@ SR.CLASSES = {
         extra = { familiar = 1, rune = 2 }, -- Cat Familiar is in every table; Dark Rune as for priests
         weapons = false,
     },
+    -- Wowhead Forever shaman guides, level 60 only (_dev/research/shaman-guides.md). Alliance has shamans in Forever.
+    SHAMAN = {
+        id = 7,
+        specs = {
+            -- Nature and Fire Power elixirs, a cheapest-crit elixir (Owl), Int and Spirit elixirs (optional: their
+            -- food would split the Well Fed Want with the guide's Salmon/Lobster Stew).
+            { key = "elemental", name = "Elemental", role = "manaCaster", weapons = false,
+              extra = { nature = 1, fire = 1, spellCrit = 1, spirit = 2 } },
+            -- Ret-like hybrid: Supreme Power, Greater Arcane, Mageblood, Mongoose, Greater Strength, firewater, Bat Hachee
+            -- (+20 Int food), Shadow Oil and Dragonbreath Chili, Major Mana. No stones in the guide (optional).
+            { key = "enhancement", name = "Enhancement", role = "meleeStr",
+              extra = { sp = 1, mana = 1, mp5 = 1, agi = 1, int = 1, proc = 1, nature = 1, fire = 2, shadow = 2, dmg = 2 } },
+            -- Resto guide = the priest healers' list (Cleric's, Whale/Sages, Sage's Tea or Wicked Smoothie, Distilled
+            -- Wisdom, Lesser Mana Oil over Wizard Oil), plus Troll's Blood ("very minor") as optional.
+            { key = "restoration", name = "Restoration", role = "healer", weapons = false,
+              extra = { spirit = 1, sp = 2, regen = 2 } },
+        },
+        extra = { rune = 2 },
+        weapons = true, -- Enhancement: stones by weapon type (optional)
+    },
 }
 
 -- Classes Snackrun covers so far (David adds them one at a time).
-SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST", "MAGE" }
+SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST", "MAGE", "SHAMAN" }

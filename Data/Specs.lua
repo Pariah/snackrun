@@ -148,7 +148,31 @@ SR.CLASSES = {
         extra = { rune = 2 },
         weapons = true, -- Enhancement: stones by weapon type (optional)
     },
+    -- Wowhead Forever druid guides (_dev/research/druid-guides.md). Feral is one talent tree with two guides: two specs
+    -- share it (`tree`), Cat is the auto pick and Bear a saved override (David, 2026-12-16).
+    DRUID = {
+        id = 11,
+        specs = {
+            -- Balance guide covers leveling (Spellblasting, mana potions, Arcane and Mageblood lines, wizard oil, spell
+            -- damage food): Nature Power and Owl core; Int elixirs and food, Spirit (Sages/Whale) optional.
+            { key = "balance", name = "Balance", role = "manaCaster", weapons = false,
+              extra = { nature = 1, spellCrit = 1, spirit = 2 } },
+            -- Cat: Mighty Rage or Major Mana, Thistle Tea, Mongoose, Greater Strength, firewater, Mageblood, stones (Forever
+            -- applies weapon damage in forms), Agi food with Str food as the alternative; Frost Oil and chili optional.
+            { key = "cat", name = "Cat", tree = "Feral", role = "meleeAgi",
+              extra = { energy = 1, rage = 1, mana = 1, mp5 = 1, str = 1, proc = 2 } },
+            -- Bear: Sta/Str food, Titans flask, Str/Agi elixirs, firewater, Phalanx/Fortitude/Defense, stones, Greater
+            -- Stoneshield, rage and healing potions; Mageblood and chili optional.
+            { key = "bear", name = "Bear", tree = "Feral", role = "tank",
+              extra = { agi = 1, rage = 1, mp5 = 2, proc = 2 } },
+            -- Resto guide = the Resto shaman checklist (same author layout): the priest healer setup + Troll's Blood.
+            { key = "restoration", name = "Restoration", role = "healer", weapons = false,
+              extra = { spirit = 1, sp = 2, regen = 2 } },
+        },
+        extra = { rune = 2 },
+        weapons = true, -- Feral: stones by weapon type (staff/mace weightstone, polearm sharpening stone)
+    },
 }
 
 -- Classes Snackrun covers so far (David adds them one at a time).
-SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST", "MAGE", "SHAMAN" }
+SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST", "MAGE", "SHAMAN", "DRUID" }

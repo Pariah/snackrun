@@ -67,12 +67,23 @@ function SR.DetectSpec(class)
         if s > bestSpent then best, bestSpent, tie = i, s, false elseif s == bestSpent and s > 0 then tie = true end
     end
     if not best or tie then return nil, trees end
-    -- Match the tree by name, else by position.
+    -- Match the tree by name, else by position. A spec names its tree with `tree` when the two differ, and two specs
+    -- can share one tree (Feral: Cat, then Bear): the first one listed is the auto pick. "Feral" also matches a tree
+    -- called "Feral Combat".
     local name = (groups[best].displayName or ""):lower()
     for _, spec in ipairs(cls.specs) do
-        if spec.name:lower() == name then return spec.key, trees end
+        local tree = (spec.tree or spec.name):lower()
+        if name == tree or name:sub(1, #tree + 1) == tree .. " " then return spec.key, trees end
     end
-    return cls.specs[best] and cls.specs[best].key, trees
+    local seen, n = {}, 0
+    for _, spec in ipairs(cls.specs) do
+        local tree = spec.tree or spec.name
+        if not seen[tree] then
+            seen[tree], n = true, n + 1
+            if n == best then return spec.key, trees end
+        end
+    end
+    return nil, trees
 end
 
 --------------------------------------------------------------------------------

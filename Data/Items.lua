@@ -196,6 +196,7 @@ SR.ITEMS = {
     [17222] = { sec = "food", lvl = 35, gives = { "sta" }, line = "staFood", tier = 4, slot = "fed", fx = "+15 Sta · Well Fed" },
     [12218] = { sec = "food", lvl = 35, gives = { "sta" }, line = "staFood", tier = 4, slot = "fed", fx = "+15 Sta · Well Fed" },
     [250068] = { sec = "food", lvl = 45, gives = { "sta" }, line = "staFood", tier = 5, slot = "fed", fx = "+20 Sta · Well Fed" },
+    [250081] = { sec = "food", lvl = 45, gives = { "sta" }, line = "staFood", tier = 5, slot = "fed", fx = "+20 Sta · Well Fed" },
     [21023] = { sec = "food", lvl = 45, gives = { "sta" }, line = "staFood", tier = 6, slot = "fed", fx = "+25 Sta · Well Fed" },
     [5095] = { sec = "food", lvl = 5, gives = { "sp" }, line = "spFood", tier = 1, slot = "fed", fx = "+1 spell damage · Well Fed" },
     [21072] = { sec = "food", lvl = 10, gives = { "sp" }, line = "spFood", tier = 2, slot = "fed", fx = "+4 spell damage · Well Fed" },

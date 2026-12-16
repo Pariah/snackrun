@@ -114,7 +114,21 @@ SR.CLASSES = {
         extra = { rune = 2 }, -- Dark Rune: in all three tables, but an endgame drop (optional, as for Ret)
         weapons = false, -- oils go on any weapon
     },
+    -- Wowhead Forever mage guides: one level-60 raid table copied three times (_dev/research/mage-guides.md).
+    MAGE = {
+        id = 8,
+        specs = {
+            -- "Pick the cheapest" 2% crit elixir: Owl is the one that is Int (spellCrit core). Fire Power is in every
+            -- table but only Fire casts fire (optional elsewhere). Arcane and Frost imbue Precision, Fire imbues Flame.
+            { key = "arcane", name = "Arcane", role = "manaCaster", extra = { spellCrit = 1, imbueCrit = 1, fire = 2 } },
+            { key = "fire", name = "Fire", role = "manaCaster", extra = { spellCrit = 1, fire = 1 } },
+            -- No frost item in the Frost guide: Elixir of Frost Power optional, Frost imbues catalog only.
+            { key = "frost", name = "Frost", role = "manaCaster", extra = { spellCrit = 1, imbueCrit = 1, fire = 2, frost = 2 } },
+        },
+        extra = { familiar = 1, rune = 2 }, -- Cat Familiar is in every table; Dark Rune as for priests
+        weapons = false,
+    },
 }
 
 -- Classes Snackrun covers so far (David adds them one at a time).
-SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST" }
+SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST", "MAGE" }

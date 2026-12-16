@@ -28,6 +28,7 @@ SR.SECTIONS = {
 local ROGUE_DRUID = { ROGUE = true, DRUID = true }
 local ROGUE = { ROGUE = true }
 local WARRIOR_DRUID = { WARRIOR = true, DRUID = true }
+local MAGE = { MAGE = true }
 
 SR.ITEMS = {
     ----------------------------------------------------------------------------------------------- Elixirs & flasks
@@ -70,6 +71,7 @@ SR.ITEMS = {
     [13454] = { sec = "elixir", lvl = 47, gives = { "sp" }, line = "arcaneElixir", tier = 4, fx = "+35 spell damage · 1 hr" },
     [9264] = { sec = "elixir", lvl = 40, gives = { "shadow" }, fx = "+40 shadow spell damage · 30 min" },
     [6373] = { sec = "elixir", lvl = 18, gives = { "fire" }, fx = "+10 fire spell damage · 30 min" },
+    [17708] = { sec = "elixir", lvl = 28, gives = { "frost" }, fx = "+15 frost spell damage · 1 hr" },
     -- Tiered by strength, not level: Elixir of Intellect (45, +10) is weaker than Greater (37, +25).
     [250353] = { sec = "elixir", lvl = 25, gives = { "int" }, line = "intElixir", tier = 1, fx = "+6 Int · 30 min" },
     [250354] = { sec = "elixir", lvl = 45, gives = { "int" }, line = "intElixir", tier = 2, fx = "+10 Int · 30 min" },
@@ -155,6 +157,8 @@ SR.ITEMS = {
     [13461] = { sec = "potion", lvl = 48, gives = { "absorb" }, fx = "Absorbs 1950–3250 arcane" },
     [9224] = { sec = "potion", lvl = 40, gives = { "slaying" }, fx = "+180 AP vs demons · 5 min" },
     [250955] = { sec = "potion", lvl = 40, gives = { "slaying" }, fx = "+180 AP vs beasts · 5 min" },
+    -- Elementals only (Molten Core...): the mage guides' pre-pot trick. Situational, catalog only.
+    [250954] = { sec = "potion", lvl = 40, gives = { "slaying" }, fx = "+105 spell damage vs elementals · 5 min" },
     -- Own cooldown (shared with healthstones), costs health. No required level, but an endgame drop: optional, Ret only.
     [20520] = { sec = "potion", lvl = 1, gives = { "rune" }, want = 40, fx = "900–1500 mana for 600–1000 health" },
     [250327] = { sec = "potion", lvl = 45, gives = { "detect" }, fx = "Better stealth detection" },
@@ -282,6 +286,15 @@ SR.ITEMS = {
     [246948] = { sec = "buff", lvl = 45, gives = { "ap" }, line = "firewater", tier = 1, fx = "+35 AP · 20 min · same buff as Winterfall" },
     [21151] = { sec = "buff", lvl = 1, gives = { "sta" }, line = "rum", tier = 2, slot = "drunk", fx = "+15 Sta · 15 min · drunk" },
     [21114] = { sec = "buff", lvl = 1, gives = { "sta" }, line = "rum", tier = 1, slot = "drunk", fx = "+10 Sta · 15 min · drunk" },
+    -- Mage scrolls (Forever, mage-only, not bound). Familiars stack with everything; the staff imbues are one at a
+    -- time (`slot`) but stack with wizard oil (mage guides). Frost imbues: no guide names them, so catalog only.
+    [277483] = { sec = "buff", lvl = 16, gives = { "familiar" }, line = "familiar", tier = 1, class = MAGE, fx = "+6 Int · 1 hr · familiar" },
+    [277493] = { sec = "buff", lvl = 25, gives = { "familiar" }, line = "familiar", tier = 2, class = MAGE, fx = "+12 Int · 1 hr · familiar" },
+    [277497] = { sec = "buff", lvl = 25, gives = { "fire" }, line = "imbueFlame", tier = 1, slot = "imbue", class = MAGE, fx = "+12 fire spell damage · 1 hr · staff" },
+    [277500] = { sec = "buff", lvl = 46, gives = { "fire" }, line = "imbueFlame", tier = 2, slot = "imbue", class = MAGE, fx = "+20 fire spell damage · 1 hr · staff" },
+    [277502] = { sec = "buff", lvl = 46, gives = { "imbueCrit" }, slot = "imbue", class = MAGE, fx = "+1% spell crit · 1 hr · staff" },
+    [277485] = { sec = "buff", lvl = 16, gives = { "frost" }, line = "imbueFrost", tier = 1, slot = "imbue", class = MAGE, fx = "+8 frost spell damage · 1 hr · staff" },
+    [277501] = { sec = "buff", lvl = 46, gives = { "frost" }, line = "imbueFrost", tier = 2, slot = "imbue", class = MAGE, fx = "+20 frost spell damage · 1 hr · staff" },
 
     ---------------------------------------------------------------------------------------------------- Explosives
     -- Engineers only, except Ez-Thro. Catalog items: nothing in Auto wants "boom".
@@ -292,6 +305,7 @@ SR.ITEMS = {
     [4378] = { sec = "boom", lvl = 30, gives = { "boom" }, line = "dynamite", tier = 3, fx = "128–172 fire · engineers" },
     [10507] = { sec = "boom", lvl = 35, gives = { "boom" }, line = "dynamite", tier = 4, fx = "213–287 fire · engineers" },
     [18641] = { sec = "boom", lvl = 45, gives = { "boom" }, line = "dynamite", tier = 5, fx = "340–460 fire · engineers" },
+    [277499] = { sec = "boom", lvl = 46, gives = { "boom" }, class = MAGE, fx = "448–568 frost in 5 yd · mages" },
     [4390] = { sec = "boom", lvl = 35, gives = { "boom" }, line = "grenade", tier = 1, fx = "132–218 fire, 3 sec stun · engineers" },
     [15993] = { sec = "boom", lvl = 52, gives = { "boom" }, line = "grenade", tier = 2, fx = "300–500 fire, 3 sec stun · engineers" },
     [10562] = { sec = "boom", lvl = 47, gives = { "boom" }, fx = "255–345 fire, 3 sec stun · engineers" },

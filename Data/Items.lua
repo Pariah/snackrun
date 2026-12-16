@@ -72,6 +72,7 @@ SR.ITEMS = {
     [9264] = { sec = "elixir", lvl = 40, gives = { "shadow" }, fx = "+40 shadow spell damage · 30 min" },
     [6373] = { sec = "elixir", lvl = 18, gives = { "fire" }, fx = "+10 fire spell damage · 30 min" },
     [17708] = { sec = "elixir", lvl = 28, gives = { "frost" }, fx = "+15 frost spell damage · 1 hr" },
+    [250343] = { sec = "elixir", lvl = 55, gives = { "nature" }, fx = "+40 nature spell damage · 1 hr" },
     -- Tiered by strength, not level: Elixir of Intellect (45, +10) is weaker than Greater (37, +25).
     [250353] = { sec = "elixir", lvl = 25, gives = { "int" }, line = "intElixir", tier = 1, fx = "+6 Int · 30 min" },
     [250354] = { sec = "elixir", lvl = 45, gives = { "int" }, line = "intElixir", tier = 2, fx = "+10 Int · 30 min" },

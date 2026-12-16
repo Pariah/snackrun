@@ -37,11 +37,19 @@ SR.ROLES = {
         sp = 1, mp5 = 1, heal = 1, hp = 1,
         str = 2, agi = 2, int = 2, mana = 2, dmg = 2, freedom = 2,
     },
-    -- Healer (Holy paladin first; meant for priests and druids too). Core is everything the Wowhead Forever holy
-    -- guide names: mana and healing potions, mana oils (`healing`), Intellect food. Mageblood rides on mp5.
+    -- Healer (Holy paladin first, then priests; meant for shamans and druids too). Core is everything the Wowhead
+    -- Forever holy guides name: mana and healing potions, mana oils, Cleric's Elixirs and teas (`healing`), Intellect
+    -- food, the Distilled Wisdom flask (`maxMana`). Mageblood rides on mp5. Mender's Potions (`mender`) are the priest
+    -- guides' "Alternative" to Major Mana: optional.
     healer = {
-        mana = 1, heal = 1, healing = 1, mp5 = 1, int = 1,
-        hp = 2, freedom = 2,
+        mana = 1, heal = 1, healing = 1, mp5 = 1, int = 1, maxMana = 1,
+        hp = 2, mender = 2, freedom = 2,
+    },
+    -- Caster without Life Tap (Shadow priests, mages, Elemental shamans, Balance druids): `caster`, but every Forever
+    -- 60 guide for these puts Major Mana in its table, so mana potions are core. Schools come from spec extras.
+    manaCaster = {
+        sp = 1, mp5 = 1, heal = 1, mana = 1,
+        int = 2, hp = 2, spellCrit = 2, freedom = 2,
     },
 }
 
@@ -92,7 +100,21 @@ SR.CLASSES = {
         },
         weapons = true, -- Protection and Retribution: stones by weapon type (a spec can say `weapons = false`)
     },
+    -- Wowhead Forever priest guides are level-60 only; the leveling list comes from the lines (_dev/research/priest-guides.md).
+    PRIEST = {
+        id = 5,
+        specs = {
+            -- Discipline and Holy guides name the same items: Spirit (Whale, smoothies) is core, and the Holy guide's
+            -- leveling table adds spell damage "for questing" (optional: never takes Well Fed or the flask).
+            { key = "discipline", name = "Discipline", role = "healer", extra = { spirit = 1, sp = 2 } },
+            { key = "holy", name = "Holy", role = "healer", extra = { spirit = 1, sp = 2 } },
+            -- Shadow: Owl is in the guide's "Best" elixirs ("any Elixir which provides 2% Critical Strike"): spellCrit core.
+            { key = "shadow", name = "Shadow", role = "manaCaster", extra = { shadow = 1, spellCrit = 1 } },
+        },
+        extra = { rune = 2 }, -- Dark Rune: in all three tables, but an endgame drop (optional, as for Ret)
+        weapons = false, -- oils go on any weapon
+    },
 }
 
 -- Classes Snackrun covers so far (David adds them one at a time).
-SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN" }
+SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST" }

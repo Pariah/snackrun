@@ -8,7 +8,7 @@
 --   line   items in one line replace each other; higher `tier` wins once its level is reached
 --   tier   rank inside the line (equal tiers are alternatives, both stay)
 --   slot   one-at-a-time buff (Well Fed, flask, ...): such items only show for a CORE want
---   class  only these classes can use it        weapon "blade" | "blunt": what the item can be applied to
+--   class  only these classes can use it        weapon "blade" | "blunt" | "melee" (any; specs with a Weapons picker)
 --   want   default Want (else the section's)    fx     the short effect line under the name
 -- IDs at 200000 and up are new in Forever (the NEW tag). Sources: _dev/research/*.json, Forever tooltips.
 -- Only items you can buy on the AH belong here: nothing that binds when picked up (checked against every Forever
@@ -248,7 +248,7 @@ SR.ITEMS = {
     [7964] = { sec = "weapon", lvl = 25, gives = { "dmg" }, line = "sharpen", tier = 4, weapon = "blade", fx = "+6 damage · 30 min · blades" },
     [12404] = { sec = "weapon", lvl = 35, gives = { "dmg" }, line = "sharpen", tier = 5, weapon = "blade", fx = "+8 damage · 30 min · blades" },
     -- Elemental goes on any melee weapon (Forever tooltip; the Wowhead ret guide: "works on any weapon type").
-    [18262] = { sec = "weapon", lvl = 50, gives = { "crit" }, line = "sharpen", tier = 6, fx = "+2% crit · 30 min · any melee weapon" },
+    [18262] = { sec = "weapon", lvl = 50, gives = { "crit" }, line = "sharpen", tier = 6, weapon = "melee", fx = "+2% crit · 30 min · any melee weapon" },
     [3239] = { sec = "weapon", lvl = 1, gives = { "dmg" }, line = "weight", tier = 1, weapon = "blunt", fx = "+2 damage · 30 min · blunt" },
     [3240] = { sec = "weapon", lvl = 5, gives = { "dmg" }, line = "weight", tier = 2, weapon = "blunt", fx = "+3 damage · 30 min · blunt" },
     [3241] = { sec = "weapon", lvl = 15, gives = { "dmg" }, line = "weight", tier = 3, weapon = "blunt", fx = "+4 damage · 30 min · blunt" },
@@ -260,9 +260,9 @@ SR.ITEMS = {
     [20750] = { sec = "weapon", lvl = 40, gives = { "sp" }, line = "wizardOil", tier = 3, want = 2, fx = "+24 spell damage · 30 min" },
     [20749] = { sec = "weapon", lvl = 45, gives = { "sp", "spellCrit" }, line = "wizardOil", tier = 4, want = 2, fx = "+36 spell damage, +1% spell crit · 30 min" },
     -- Mana oils: `healing` only, so casters who want mp5 (warlocks) keep wizard oil as their one weapon buff.
-    [20745] = { sec = "weapon", lvl = 20, gives = { "healing" }, line = "manaOil", tier = 1, want = 2, fx = "5 mana / 5 sec, +10 healing · 30 min" },
-    [20747] = { sec = "weapon", lvl = 40, gives = { "healing" }, line = "manaOil", tier = 2, want = 2, fx = "10 mana / 5 sec, +20 healing · 30 min" },
-    [20748] = { sec = "weapon", lvl = 45, gives = { "healing" }, line = "manaOil", tier = 3, want = 2, fx = "15 mana / 5 sec, +30 healing · 30 min" },
+    [20745] = { sec = "weapon", lvl = 20, gives = { "manaOil", "healing" }, line = "manaOil", tier = 1, want = 2, fx = "5 mana / 5 sec, +10 healing · 30 min" },
+    [20747] = { sec = "weapon", lvl = 40, gives = { "manaOil", "healing" }, line = "manaOil", tier = 2, want = 2, fx = "10 mana / 5 sec, +20 healing · 30 min" },
+    [20748] = { sec = "weapon", lvl = 45, gives = { "manaOil", "healing" }, line = "manaOil", tier = 3, want = 2, fx = "15 mana / 5 sec, +30 healing · 30 min" },
     -- Proc oils (any melee weapon): equal tiers, so the cheaper one gets the Want. The ret guide ranks Shadow Oil first.
     [3824] = { sec = "weapon", lvl = 24, gives = { "proc" }, line = "procOil", tier = 1, fx = "15% on hit: Shadow Bolt · 30 min" },
     [3829] = { sec = "weapon", lvl = 30, gives = { "proc" }, line = "procOil", tier = 1, fx = "10% on hit: Frostbolt · 30 min" },

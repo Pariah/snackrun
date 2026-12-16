@@ -95,6 +95,8 @@ end
 
 local function WeaponOK(item, ctx)
     -- ctx.weapons is nil for classes and specs without weapon buffs by type (warlocks, Holy): nothing to filter on
+    -- "melee": any melee weapon, but only for specs that buff one (not ranged hunters, not casters)
+    if item.weapon == "melee" then return ctx.hasWeapons == true end
     return not item.weapon or not ctx.weapons or ctx.weapons == "both" or ctx.weapons == item.weapon
 end
 

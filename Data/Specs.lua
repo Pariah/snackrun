@@ -51,6 +51,14 @@ SR.ROLES = {
         sp = 1, mp5 = 1, heal = 1, mana = 1,
         int = 2, hp = 2, spellCrit = 2, freedom = 2,
     },
+    -- Hunter (all three guides share one table): Agi (Mongoose, Swiftstrike Steak), AP (Major Frenzy; firewater for the
+    -- BOP Juju Might), crit/hit (Natural Aggression flask), Mageblood, Major Mana and Lesser Mana Oil (`manaOil`, not
+    -- `healing`: no Cleric's or teas). Greater Fortitude, Int ("when missing class buffs") optional. No `proc`: the
+    -- guides' Dragonbreath Chili and the proc oils work on melee hits (Survival only).
+    hunter = {
+        agi = 1, ap = 1, crit = 1, hit = 1, mp5 = 1, mana = 1, heal = 1, manaOil = 1,
+        hp = 2, sta = 2, int = 2, haste = 2, freedom = 2,
+    },
 }
 
 -- specs: talent trees in the game's order (Forever has one spec ID per class; the "spec" is the tree with the most
@@ -172,7 +180,22 @@ SR.CLASSES = {
         extra = { rune = 2 },
         weapons = true, -- Feral: stones by weapon type (staff/mace weightstone, polearm sharpening stone)
     },
+    -- Wowhead Forever hunter guides: one level-60 table for all three, Survival adds melee (_dev/research/hunter-guides.md).
+    -- No ammo (David: vendor stuff, like reagents).
+    HUNTER = {
+        id = 3,
+        specs = {
+            { key = "beastmastery", name = "Beast Mastery", role = "hunter", weapons = false },
+            { key = "marksmanship", name = "Marksmanship", role = "hunter", weapons = false },
+            -- Melee weaver: Dense Sharpening Stones in both hands, Greater Strength, the Natural Precision flask "(Melee)".
+            -- Mana oil only from the guide's comments ("shockingly strong" leveling): optional.
+            { key = "survival", name = "Survival", role = "hunter",
+              extra = { dmg = 1, expertise = 1, str = 2, manaOil = 2, proc = 2 } },
+        },
+        extra = { rune = 2 },
+        weapons = true, -- Survival: stones by weapon type
+    },
 }
 
 -- Classes Snackrun covers so far (David adds them one at a time).
-SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST", "MAGE", "SHAMAN", "DRUID" }
+SR.CLASS_ORDER = { "ROGUE", "WARRIOR", "WARLOCK", "PALADIN", "PRIEST", "MAGE", "SHAMAN", "DRUID", "HUNTER" }

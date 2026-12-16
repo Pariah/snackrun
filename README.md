@@ -16,7 +16,7 @@ Buy** if you'd rather shop in Blizzard's tab.
   bought that hasn't reached your bags yet (it may be in the mailbox) shows as a green **+n** and counts toward it.
 - Only things you can buy on the AH: no soulbound buffs, reagents or bandages.
 
-Rogues, warriors, warlocks and paladins for now.
+Rogues, warriors, warlocks, paladins and priests for now.
 
 ## Install
 

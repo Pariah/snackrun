@@ -1,7 +1,7 @@
 -- Builds the shopping list: Auto (from class, spec, weapons and the slider level) or a hand-picked profile.
 -- Auto rules, in order:
 --   1. an item shows when its main effect is wanted, or any effect is CORE (weight 1, Data/Specs.lua)
---   2. one-at-a-time slots (Well Fed, flasks, drunk) only show for a CORE want
+--   2. one-at-a-time slots (Well Fed, flasks, drunk) only show when their MAIN effect is a CORE want
 --   3. class and weapon restrictions apply; items above the slider level are left out
 --   4. in a `line`, the best tier usable at the slider level wins; lower tiers are "outclassed": dimmed with Want 0,
 --      only kept while you still carry some (an empty outclassed tier is noise), and hidden unless the player turns
@@ -85,7 +85,8 @@ function SR.Match(item, wants)
         if wants[g] == 1 then core = true end
     end
     if not wants[item.gives[1]] and not core then return nil end
-    if item.slot and not core then return nil end
+    -- A slot holds an item for its main effect: a tank's Stamina does not pull in every +30 Sta zone flask.
+    if item.slot and wants[item.gives[1]] ~= 1 then return nil end
     return core
 end
 

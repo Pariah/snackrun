@@ -7,7 +7,7 @@
 --   gives  what the item gives; the FIRST entry is its main effect
 --   line   items in one line replace each other; higher `tier` wins once its level is reached
 --   tier   rank inside the line (equal tiers are alternatives, both stay)
---   slot   one-at-a-time buff (Well Fed, flask, ...): such items only show for a CORE want
+--   slot   one-at-a-time buff (Well Fed, flask, ...): such items only show when their main give is a CORE want
 --   class  only these classes can use it        weapon "blade" | "blunt" | "melee" (any; specs with a Weapons picker)
 --   want   default Want (else the section's)    fx     the short effect line under the name
 -- IDs at 200000 and up are new in Forever (the NEW tag). Sources: _dev/research/*.json, Forever tooltips.
@@ -58,7 +58,14 @@ SR.ITEMS = {
     [3388] = { sec = "elixir", lvl = 15, gives = { "regen" }, line = "trollsBlood", tier = 2, fx = "6 health / 5 sec · 1 hr" },
     [3826] = { sec = "elixir", lvl = 26, gives = { "regen" }, line = "trollsBlood", tier = 3, fx = "12 health / 5 sec · 1 hr" },
     [20004] = { sec = "elixir", lvl = 53, gives = { "regen" }, line = "trollsBlood", tier = 4, fx = "20 health / 5 sec · 1 hr" },
+    -- Tanks (Wowhead Forever prot warrior and bear guides): attackers may catch a disease that adds 8 damage taken.
+    [9088] = { sec = "elixir", lvl = 38, gives = { "arthas" }, fx = "+10 shadow res; attackers take +8 damage · 1 hr" },
+    -- Same buff; the elixir lasts an hour, the root ten minutes.
+    [247755] = { sec = "elixir", lvl = 1, gives = { "force" }, line = "force", tier = 2, fx = "+1 physical damage · 1 hr" },
+    [5206] = { sec = "elixir", lvl = 1, gives = { "force" }, line = "force", tier = 1, fx = "+1 physical damage · 10 min" },
     [13510] = { sec = "elixir", lvl = 50, gives = { "hp" }, slot = "flask", want = 5, fx = "+1200 health · 2 hr, through death" },
+    -- Raid-situational (the prot guide: minor optimization). Catalog only: nothing in Auto wants "resist".
+    [13513] = { sec = "elixir", lvl = 50, gives = { "resist" }, slot = "flask", want = 5, fx = "+25 all resistances · 2 hr, through death" },
     -- Zone flasks (Hyjal, Barrow Deeps...), in Forever from 2026-12-09.
     [274274] = { sec = "elixir", lvl = 55, gives = { "crit", "sta" }, slot = "flask", want = 5, fx = "+30 Sta; +2% crit in Hyjal zones" },
     [274273] = { sec = "elixir", lvl = 55, gives = { "hit", "sta" }, slot = "flask", want = 5, fx = "+30 Sta; +2% hit in Hyjal zones" },
@@ -156,6 +163,13 @@ SR.ITEMS = {
     [6052] = { sec = "potion", lvl = 28, gives = { "absorb" }, line = "natureProt", tier = 1, fx = "Absorbs 1350–2250 nature" },
     [13458] = { sec = "potion", lvl = 48, gives = { "absorb" }, line = "natureProt", tier = 2, fx = "Absorbs 1950–3250 nature" },
     [13461] = { sec = "potion", lvl = 48, gives = { "absorb" }, fx = "Absorbs 1950–3250 arcane" },
+    [13460] = { sec = "potion", lvl = 48, gives = { "absorb" }, fx = "Absorbs 1950–3250 holy" },
+    -- Forever combat potions (prot warrior and bear guides, no importance given): situational, catalog only.
+    [250950] = { sec = "potion", lvl = 30, gives = { "combat" }, fx = "Your bleeds spread to a nearby enemy · 20 sec" },
+    [250953] = { sec = "potion", lvl = 35, gives = { "combat" }, fx = "280 fire in a cone, then burning" },
+    [250951] = { sec = "potion", lvl = 45, gives = { "combat" }, fx = "Thrown cloud of Caustic Smog · 12 sec" },
+    -- Twice a Major Healing Potion up front, 75% of it back as damage over time.
+    [241650] = { sec = "potion", lvl = 60, gives = { "combat" }, fx = "3281–3719 health, 75% of it lost over time" },
     [9224] = { sec = "potion", lvl = 40, gives = { "slaying" }, fx = "+180 AP vs demons · 5 min" },
     [250955] = { sec = "potion", lvl = 40, gives = { "slaying" }, fx = "+180 AP vs beasts · 5 min" },
     -- Elementals only (Molten Core...): the mage guides' pre-pot trick. Situational, catalog only.
@@ -195,9 +209,11 @@ SR.ITEMS = {
     [12215] = { sec = "food", lvl = 25, gives = { "sta" }, line = "staFood", tier = 3, slot = "fed", fx = "+10 Sta · Well Fed" },
     [17222] = { sec = "food", lvl = 35, gives = { "sta" }, line = "staFood", tier = 4, slot = "fed", fx = "+15 Sta · Well Fed" },
     [12218] = { sec = "food", lvl = 35, gives = { "sta" }, line = "staFood", tier = 4, slot = "fed", fx = "+15 Sta · Well Fed" },
+    [16766] = { sec = "food", lvl = 35, gives = { "sta" }, line = "staFood", tier = 4, slot = "fed", fx = "+15 Sta · Well Fed" },
+    -- Top of the line. Dirge's Kickin' Chimaerok Chops (21023, +25) is out: never listed on David's AH, and the prot
+    -- guide dropped it 2026-12-18 ("doesn't exist in WoW Forever").
     [250068] = { sec = "food", lvl = 45, gives = { "sta" }, line = "staFood", tier = 5, slot = "fed", fx = "+20 Sta · Well Fed" },
     [250081] = { sec = "food", lvl = 45, gives = { "sta" }, line = "staFood", tier = 5, slot = "fed", fx = "+20 Sta · Well Fed" },
-    [21023] = { sec = "food", lvl = 45, gives = { "sta" }, line = "staFood", tier = 6, slot = "fed", fx = "+25 Sta · Well Fed" },
     [5095] = { sec = "food", lvl = 5, gives = { "sp" }, line = "spFood", tier = 1, slot = "fed", fx = "+1 spell damage · Well Fed" },
     [21072] = { sec = "food", lvl = 10, gives = { "sp" }, line = "spFood", tier = 2, slot = "fed", fx = "+4 spell damage · Well Fed" },
     [274971] = { sec = "food", lvl = 25, gives = { "sp" }, line = "spFood", tier = 3, slot = "fed", fx = "+14 spell damage · Well Fed" },
@@ -312,4 +328,12 @@ SR.ITEMS = {
     [15993] = { sec = "boom", lvl = 52, gives = { "boom" }, line = "grenade", tier = 2, fx = "300–500 fire, 3 sec stun · engineers" },
     [10562] = { sec = "boom", lvl = 47, gives = { "boom" }, fx = "255–345 fire, 3 sec stun · engineers" },
     [10646] = { sec = "boom", lvl = 41, gives = { "boom" }, fx = "450–750 fire AoE, hurts you too · engineers" },
+    -- Prot warrior and feral guides (2026-12). No level to use them: `lvl` is the item level, as for the grenades.
+    -- The Forever EZ-Thro / SAF-T versions have no Engineering requirement.
+    [260816] = { sec = "boom", lvl = 57, gives = { "boom" }, line = "ezThro", tier = 3, fx = "300–500 fire, 3 sec stun · anyone can throw it" },
+    [260814] = { sec = "boom", lvl = 50, gives = { "boom" }, fx = "340–460 fire in 5 yd · anyone can throw it" },
+    [16005] = { sec = "boom", lvl = 57, gives = { "boom" }, fx = "225–675 fire, 4 sec stun · engineers" },
+    [260817] = { sec = "boom", lvl = 60, gives = { "boom" }, fx = "225–675 fire, 4 sec stun · anyone can throw it" },
+    [16040] = { sec = "boom", lvl = 60, gives = { "boom" }, fx = "Burns 675–1125 mana, 5 sec silence · engineers" },
+    [260818] = { sec = "boom", lvl = 60, gives = { "boom" }, fx = "Burns 675–1125 mana, 5 sec silence · anyone can throw it" },
 }

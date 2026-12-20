@@ -20,7 +20,7 @@ SR.ROLES = {
     -- guide (2026-12-18 raid tables, same as the bear guide's) marks Agility (Mongoose), Natural Precision (`expertise`)
     -- and Gift of Arthas (`arthas`) highly important; Minor Force (`force`) and Troll's Blood are minor optimizations.
     tank = {
-        sta = 1, hp = 1, armor = 1, heal = 1, str = 1, ap = 1, dmg = 1, agi = 1, expertise = 1, arthas = 1,
+        sta = 1, staFood = 1, hp = 1, armor = 1, heal = 1, str = 1, ap = 1, dmg = 1, agi = 1, expertise = 1, arthas = 1,
         hit = 2, crit = 2, regen = 2, freedom = 2, force = 2,
     },
     -- Spell caster (warlocks first; meant for mages too). Core is what the Wowhead Forever warlock guides put in their
@@ -35,8 +35,10 @@ SR.ROLES = {
     -- (potions, Arcane elixirs, wizard oil, food), Mageblood, Greater Fortitude and healing potions; its prose ranks
     -- Strength and Agility elixirs as "offensive utility" after spell power, so those are optional (their food never
     -- takes Well Fed). Int elixirs, mana potions and the Rough Sharpening Stone (before wizard oil, below 20) are optional.
+    -- Stamina food is CORE (David, 2026-12-20: tanks eat Sta food first) through its `staFood` give, so Stamina scrolls
+    -- and rum stay out.
     spellTank = {
-        sp = 1, mp5 = 1, heal = 1, hp = 1,
+        sp = 1, mp5 = 1, heal = 1, hp = 1, staFood = 1,
         str = 2, agi = 2, int = 2, mana = 2, dmg = 2, freedom = 2,
     },
     -- Healer (Holy paladin first, then priests; meant for shamans and druids too). Core is everything the Wowhead

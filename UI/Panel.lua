@@ -235,7 +235,7 @@ local function PaintRow(r, d, striped, prices)
         r.price:SetTextColor(T.RGBA(C.text))
         r.listed:SetText(T.Short(p.q or 0))
     else
-        r.price:SetText(p and "not listed" or "—")
+        r.price:SetText(p and "-" or "—")
         r.price:SetFont(T.UI.mono, 11, "")
         r.price:SetTextColor(T.RGBA(C.disabled))
         r.listed:SetText(p and "0" or "")

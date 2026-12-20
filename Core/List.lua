@@ -158,7 +158,9 @@ end
 
 -- Rows in one line stay together: the line's best (non-dimmed) row decides where the group sorts.
 -- Group order: like near like (the kind's place in SR.ORDER, then the main give's), then CORE first, then higher
--- level, then the line name; inside a group, live rows before dimmed ones.
+-- level, then the line name; inside a group, live rows before dimmed ones. Food (David, 2026-12-20): tanks get
+-- Stamina food first, and foods with the same stats (equal tiers of one line) sort by name.
+local TANK = { tank = true, spellTank = true }
 local RANK
 local function Rank(k)
     if not RANK then
@@ -170,12 +172,15 @@ end
 
 function SR.Kind(item) return item.kind or item.slot or item.gives[1] end
 
-local function Sort(rows)
+local function Sort(rows, ctx, food)
+    local staFirst = ctx.spec and TANK[ctx.spec.role]
     local group = {}
     for _, r in ipairs(rows) do
         local key = r.item.line or ("#" .. r.id)
         r.group = key
-        local g = group[key] or { core = false, lvl = 0, rank = Rank(SR.Kind(r.item)), sub = Rank(r.item.gives[1]) }
+        local kind, main = SR.Kind(r.item), r.item.gives[1]
+        local sub = staFirst and main == "staFood" and 0 or Rank(main)
+        local g = group[key] or { core = false, lvl = 0, rank = Rank(kind), sub = sub }
         group[key] = g
         if not r.dim then
             g.core = g.core or r.core
@@ -194,7 +199,11 @@ local function Sort(rows)
             return a.group < b.group
         end
         if (a.dim or false) ~= (b.dim or false) then return not a.dim end
-        if (a.item.lvl or 1) ~= (b.item.lvl or 1) then return (a.item.lvl or 1) > (b.item.lvl or 1) end
+        if food and a.item.tier and b.item.tier then
+            if a.item.tier ~= b.item.tier then return a.item.tier > b.item.tier end
+        elseif (a.item.lvl or 1) ~= (b.item.lvl or 1) then
+            return (a.item.lvl or 1) > (b.item.lvl or 1)
+        end
         return name[a] < name[b]
     end)
 end
@@ -254,7 +263,7 @@ function SR.BuildList()
     for _, s in ipairs(SR.SECTIONS) do
         local secRows = bySec[s.key]
         if secRows then
-            Sort(secRows)
+            Sort(secRows, ctx, s.key == "food")
             list.sections[#list.sections + 1] = { sec = s, rows = secRows }
             for _, r in ipairs(secRows) do
                 if r.dim then list.dimmed = list.dimmed + 1 else list.count = list.count + 1 end

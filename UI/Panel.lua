@@ -219,7 +219,7 @@ local function PaintRow(r, d, striped, prices)
     r.sub:SetPoint("BOTTOMLEFT", r.iconFrame, "BOTTOMRIGHT", 9 + (inline and 0 or tagsW), 1)
     r.sub:SetPoint("RIGHT", r, "RIGHT", NAME_RIGHT, 0)
     local fx = d.item.fx or ""
-    local prefix = d.dim and "outclassed" or d.alt and "alternative"
+    local prefix = d.dim and "outclassed"
     r.sub:SetText(prefix and (T.Code(C.quiet) .. prefix .. " ·|r " .. fx) or fx)
 
     -- Bought but not in the bags yet (AH mail) shows as "+n" in green and counts toward the Want.

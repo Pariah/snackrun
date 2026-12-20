@@ -33,10 +33,6 @@ end
 --------------------------------------------------------------------------------
 -- Small parts
 --------------------------------------------------------------------------------
-local TAGS = {
-    core = { "CORE", C.bone, C.boneLine },
-}
-
 local function Tag(parent)
     local f = CreateFrame("Frame", nil, parent)
     f:SetHeight(13)
@@ -128,7 +124,7 @@ local function NewRow(parent)
 
     r.name = T.Text(r, "semibold", 12.5, C.text)
     r.name:SetPoint("TOPLEFT", r.iconFrame, "TOPRIGHT", 9, -1)
-    r.tags = { Tag(r), Tag(r) }
+    r.tags = { Tag(r) }
     r.sub = T.Text(r, "medium", 11, C.dim)
     r.sub:SetPoint("BOTTOMLEFT", r.iconFrame, "BOTTOMRIGHT", 9, 1)
     r.sub:SetPoint("RIGHT", r, "RIGHT", NAME_RIGHT, 0)
@@ -183,9 +179,9 @@ local function PaintRow(r, d, striped, prices)
     r.iconBox:SetBorder({ qr, qg, qb, 0.55 })
     r.name:SetText(name or ("Item " .. d.id))
     r.name:SetTextColor(qr, qg, qb, 1)
-    -- Tags after the name; the name gives way (truncates) before the tags do.
+    -- Tags after the name; the name gives way (truncates) before the tags do. The CORE tag was dropped 2026-12-20
+    -- (David); CORE still decides what Auto lists and how it sorts.
     local list = {}
-    if d.core then list[#list + 1] = TAGS.core end
     if d.at then list[#list + 1] = { "AT " .. d.at, C.amber, C.amberLine } end
     local tagsW = 0
     for i, tag in ipairs(r.tags) do

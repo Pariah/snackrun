@@ -124,9 +124,13 @@ function SR.BuildAuto(ctx)
     local wants = SR.Wants(ctx)
     local picked, best = {}, {}
     for id, item in pairs(SR.ITEMS) do
-        if SR.Match(item, wants) ~= nil and ClassOK(item, ctx) and WeaponOK(item, ctx) and Usable(item, ctx, ctx.level) then
+        local skip = item.notFor and ctx.spec and item.notFor[ctx.spec.role]
+        if not skip and SR.Match(item, wants) ~= nil and ClassOK(item, ctx) and WeaponOK(item, ctx)
+            and Usable(item, ctx, ctx.level) then
             picked[#picked + 1] = id
-            if item.line and (item.tier or 0) > (best[item.line] or -1) then best[item.line] = item.tier or 0 end
+            for _, line in ipairs({ item.line, item.tops }) do
+                if (item.tier or 0) > (best[line] or -1) then best[line] = item.tier or 0 end
+            end
         end
     end
     local rows = {}
@@ -154,13 +158,25 @@ function SR.BuildProfile(ctx, name)
 end
 
 -- Rows in one line stay together: the line's best (non-dimmed) row decides where the group sorts.
--- Group order: CORE first, then higher level, then the line name; inside a group, live rows before dimmed ones.
+-- Group order: like near like (the kind's place in SR.ORDER, then the main give's), then CORE first, then higher
+-- level, then the line name; inside a group, live rows before dimmed ones.
+local RANK
+local function Rank(k)
+    if not RANK then
+        RANK = {}
+        for i, kind in ipairs(SR.ORDER) do RANK[kind] = i end
+    end
+    return RANK[k] or #SR.ORDER + 1
+end
+
+function SR.Kind(item) return item.kind or item.slot or item.gives[1] end
+
 local function Sort(rows)
     local group = {}
     for _, r in ipairs(rows) do
         local key = r.item.line or ("#" .. r.id)
         r.group = key
-        local g = group[key] or { core = false, lvl = 0 }
+        local g = group[key] or { core = false, lvl = 0, rank = Rank(SR.Kind(r.item)), sub = Rank(r.item.gives[1]) }
         group[key] = g
         if not r.dim then
             g.core = g.core or r.core
@@ -172,6 +188,8 @@ local function Sort(rows)
     table.sort(rows, function(a, b)
         local ga, gb = group[a.group], group[b.group]
         if ga ~= gb then
+            if ga.rank ~= gb.rank then return ga.rank < gb.rank end
+            if ga.sub ~= gb.sub then return ga.sub < gb.sub end
             if ga.core ~= gb.core then return ga.core end
             if ga.lvl ~= gb.lvl then return ga.lvl > gb.lvl end
             return a.group < b.group

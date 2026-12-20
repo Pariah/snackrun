@@ -368,7 +368,7 @@ function Panel:RefreshList(list)
 end
 
 function Panel:RefreshFoot(list)
-    local total, unknown = SR.CostToFill(list)
+    local total = SR.CostToFill(list)
     self.total:SetText(T.Money(total) or "0c")
     local newest
     local prices = SR.Prices()
@@ -378,20 +378,21 @@ function Panel:RefreshFoot(list)
             if p and (not newest or p.t > newest) then newest = p.t end
         end
     end
-    local scanned = newest and ("scanned " .. T.Ago(newest)) or "not scanned yet"
-    if unknown > 0 and newest then scanned = scanned .. (" · %d without a price"):format(unknown) end
-    self.scanned:SetText(scanned)
+    self.scanned:SetText(newest and ("scanned " .. T.Ago(newest)) or "not scanned yet")
     self.scanBtn.count:SetText(tostring(#SR.ScanIDs(list)))
-    -- Outclassed tiers you still carry: hidden unless asked for.
+    -- Outclassed tiers you still carry: hidden unless asked for. The toggle shares its rail slot with the scan
+    -- progress, so it steps aside while a scan runs.
     local out = self.outBtn
-    out:SetShown(list.profile == "auto" and list.hidden + list.dimmed > 0)
+    out.wanted = list.profile == "auto" and list.hidden + list.dimmed > 0
+    out:SetShown(out.wanted and not SR.scan.running)
     out.text:SetText((list.hidden > 0 and ("Show %d outclassed"):format(list.hidden) or "Hide outclassed"):upper())
     out:SetWidth(math.ceil(out.text:GetStringWidth()) + 2)
 end
 
 function Panel:OnScan(done, total, running)
     self.prog:SetShown(running)
-    self.scanBtn:SetText(running and "Stop scan" or "Scan list")
+    self.outBtn:SetShown(self.outBtn.wanted and not running)
+    self.scanBtn:SetText(running and "Stop scan" or "Scan List")
     self.scanBtn.count:SetShown(not running)
     if running then
         self.progText:SetText(("Scanning %d / %d"):format(done, total))
@@ -627,7 +628,7 @@ local function Build(AHF)
     foot:SetPoint("BOTTOMRIGHT")
     foot:SetHeight(84)
     T.Line(foot, "TOP", C.line)
-    P.scanBtn = W.Button(foot, "Scan list", { width = inner, height = 34, style = "strong", icon = "Scan",
+    P.scanBtn = W.Button(foot, "Scan List", { width = inner, height = 34, style = "strong", icon = "Scan",
         tip = "Look up the lowest price of every item on the list, one search at a time.",
         onClick = function()
             if SR.scan.running then SR.StopScan() else SR.StartScan(SR.ScanIDs(P.list or SR.BuildList())) end
@@ -648,6 +649,21 @@ local function Build(AHF)
     P.progFill:SetPoint("BOTTOMLEFT")
     P.progFill:SetHeight(3)
     P.prog:Hide()
+    -- Outclassed toggle: under the button, in the progress slot (hidden while a scan runs).
+    P.outBtn = CreateFrame("Button", nil, foot)
+    P.outBtn:SetHeight(20)
+    P.outBtn:SetPoint("TOPLEFT", P.scanBtn, "BOTTOMLEFT", 0, -10)
+    P.outBtn.text = Caps(P.outBtn, "", 8.5, C.quiet)
+    P.outBtn.text:SetPoint("LEFT")
+    P.outBtn:SetScript("OnClick", function()
+        SR.char.showOutclassed = not SR.char.showOutclassed
+        SR.Notify("list")
+    end)
+    P.outBtn:SetScript("OnEnter", function(self)
+        self.text:SetTextColor(T.RGBA(C.accent))
+        W.Tip(self, "Older tiers you still carry. Shown dimmed with Want 0, never counted in the cost to fill.")
+    end)
+    P.outBtn:SetScript("OnLeave", function(self) self.text:SetTextColor(T.RGBA(C.quiet)); GameTooltip:Hide() end)
 
     ----------------------------------------------------------------------- main
     local main = CreateFrame("Frame", nil, P)
@@ -694,20 +710,6 @@ local function Build(AHF)
     P.total:SetJustifyH("RIGHT")
     local tl = Caps(mfoot, "To fill list", 8.5)
     tl:SetPoint("RIGHT", P.total, "LEFT", -10, 0)
-    P.outBtn = CreateFrame("Button", nil, mfoot)
-    P.outBtn:SetHeight(20)
-    P.outBtn:SetPoint("LEFT", P.scanned, "RIGHT", 14, 0)
-    P.outBtn.text = Caps(P.outBtn, "", 8.5, C.quiet)
-    P.outBtn.text:SetPoint("LEFT")
-    P.outBtn:SetScript("OnClick", function()
-        SR.char.showOutclassed = not SR.char.showOutclassed
-        SR.Notify("list")
-    end)
-    P.outBtn:SetScript("OnEnter", function(self)
-        self.text:SetTextColor(T.RGBA(C.accent))
-        W.Tip(self, "Older tiers you still carry. Shown dimmed with Want 0, never counted in the cost to fill.")
-    end)
-    P.outBtn:SetScript("OnLeave", function(self) self.text:SetTextColor(T.RGBA(C.quiet)); GameTooltip:Hide() end)
 
     P.scroll = W.Scroll(main)
     P.scroll:SetPoint("TOPLEFT", cols, "BOTTOMLEFT", 0, 0)

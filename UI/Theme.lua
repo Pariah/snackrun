@@ -26,7 +26,7 @@ T.C = {
     line = { 1, 1, 1, 0.07 }, border = { 1, 1, 1, 0.10 }, borderHover = { 1, 1, 1, 0.18 },
     stripe = { 1, 1, 1, 0.022 }, hover = { 1, 1, 1, 0.05 },
     accent = Hex("9EDB52"), accentSoft = Hex("9EDB52", 0.10), accentLine = Hex("9EDB52", 0.45),
-    amber = Hex("E8B86A"), amberLine = Hex("E8B86A", 0.40), boneLine = Hex("D9D2C3", 0.35), low = Hex("E07A5F"),
+    amber = Hex("E8B86A"), amberLine = Hex("E8B86A", 0.40), low = Hex("E07A5F"),
     gold = Hex("E8C35A"), silver = Hex("BFC3CC"), copper = Hex("D08A52"),
 }
 

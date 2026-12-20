@@ -10,6 +10,9 @@
 --   slot   one-at-a-time buff (Well Fed, flask, ...): such items only show when their main give is a CORE want
 --   class  only these classes can use it        weapon "blade" | "blunt" | "melee" (any; specs with a Weapons picker)
 --   want   default Want (else the section's)    fx     the short effect line under the name
+--   kind   where it sorts (SR.ORDER), when its slot or main give is not enough (zone flasks after the others)
+--   tops   another line this item also outclasses (Elemental Sharpening Stone tops the weightstones too)
+--   notFor roles that never get it in Auto (Ferocity: the tank guides want Str and Agi elixirs instead)
 -- IDs at 200000 and up are new in Forever (the NEW tag). Sources: _dev/research/*.json, Forever tooltips.
 -- Only items you can buy on the AH belong here: nothing that binds when picked up (checked against every Forever
 -- tooltip 2026-11-24; Jujus, Blasted Lands buffs, Zanzas and Tessa's Tonic are out for that reason). No reagents or
@@ -25,6 +28,17 @@ SR.SECTIONS = {
     { key = "boom", name = "Explosives", want = 40 },
 }
 
+-- Order inside a section: like near like (David, 2026-12-20). A row's kind is its `kind`, else its `slot`, else its
+-- main give; kinds sort in this order, then by main give (so Str food sits by Sta food inside Well Fed), then CORE
+-- first, then higher level. A kind missing here sorts last (the harness checks that none is missing).
+SR.ORDER = {
+    "flask", "zoneFlask", "fed", "heal", "mana", "rage", "rune", "mender", "energy",
+    "str", "agi", "ap", "crit", "hit", "expertise", "haste", "dmg", "hp", "sta", "drunk", "armor", "arthas", "regen",
+    "force", "proc", "sp", "shadow", "fire", "frost", "nature", "holy", "spellCrit", "imbue", "imbueCrit", "int",
+    "familiar", "mp5", "spirit", "healing", "maxMana", "manaOil", "freedom", "immune", "speed", "invis", "cleanse",
+    "detect", "resist", "absorb", "slaying", "combat", "eat", "boom",
+}
+
 local ROGUE_DRUID = { ROGUE = true, DRUID = true }
 local ROGUE = { ROGUE = true }
 local WARRIOR_DRUID = { WARRIOR = true, DRUID = true }
@@ -38,7 +52,7 @@ SR.ITEMS = {
     [9187] = { sec = "elixir", lvl = 38, gives = { "agi" }, line = "agiElixir", tier = 4, fx = "+25 Agi · 1 hr" },
     [250328] = { sec = "elixir", lvl = 55, gives = { "agi", "int" }, line = "agiElixir", tier = 4, fx = "+25 Agi, +25 Int · 30 min" },
     [13452] = { sec = "elixir", lvl = 46, gives = { "agi", "crit" }, line = "agiElixir", tier = 5, fx = "+25 Agi, +2% crit · 30 min" },
-    [250350] = { sec = "elixir", lvl = 55, gives = { "agi", "str" }, line = "ferocity", tier = 1, fx = "+18 Str & Agi · 30 min" },
+    [250350] = { sec = "elixir", lvl = 55, gives = { "agi", "str" }, line = "ferocity", tier = 1, notFor = { tank = true }, fx = "+18 Str & Agi · 30 min" },
     [2454] = { sec = "elixir", lvl = 1, gives = { "str" }, line = "strElixir", tier = 1, fx = "+4 Str · 1 hr" },
     [6662] = { sec = "elixir", lvl = 8, gives = { "str" }, line = "strElixir", tier = 1, fx = "+8 Str · 2 min" },
     [3391] = { sec = "elixir", lvl = 20, gives = { "str" }, line = "strElixir", tier = 2, fx = "+8 Str · 1 hr" },
@@ -49,7 +63,8 @@ SR.ITEMS = {
     [3825] = { sec = "elixir", lvl = 25, gives = { "hp" }, line = "hpElixir", tier = 2, fx = "+120 health · 1 hr" },
     [250334] = { sec = "elixir", lvl = 45, gives = { "hp" }, line = "hpElixir", tier = 3, fx = "+200 health · 30 min" },
     [250335] = { sec = "elixir", lvl = 55, gives = { "hp" }, line = "hpElixir", tier = 4, fx = "+400 health · 30 min" },
-    [250329] = { sec = "elixir", lvl = 55, gives = { "hp", "armor" }, line = "phalanx", tier = 1, fx = "+400 health, +500 armor · 30 min" },
+    -- Phalanx is Greater Fortitude plus armor (one Health buff, the prot guide): it outclasses it at 55.
+    [250329] = { sec = "elixir", lvl = 55, gives = { "hp", "armor" }, line = "hpElixir", tier = 5, fx = "+400 health, +500 armor · 30 min" },
     [5997] = { sec = "elixir", lvl = 1, gives = { "armor" }, line = "armorElixir", tier = 1, fx = "+50 armor · 1 hr" },
     [3389] = { sec = "elixir", lvl = 16, gives = { "armor" }, line = "armorElixir", tier = 2, fx = "+150 armor · 1 hr" },
     [8951] = { sec = "elixir", lvl = 29, gives = { "armor" }, line = "armorElixir", tier = 3, fx = "+250 armor · 1 hr" },
@@ -67,10 +82,10 @@ SR.ITEMS = {
     -- Raid-situational (the prot guide: minor optimization). Catalog only: nothing in Auto wants "resist".
     [13513] = { sec = "elixir", lvl = 50, gives = { "resist" }, slot = "flask", want = 5, fx = "+25 all resistances · 2 hr, through death" },
     -- Zone flasks (Hyjal, Barrow Deeps...), in Forever from 2026-12-09.
-    [274274] = { sec = "elixir", lvl = 55, gives = { "crit", "sta" }, slot = "flask", want = 5, fx = "+30 Sta; +2% crit in Hyjal zones" },
-    [274273] = { sec = "elixir", lvl = 55, gives = { "hit", "sta" }, slot = "flask", want = 5, fx = "+30 Sta; +2% hit in Hyjal zones" },
-    [274275] = { sec = "elixir", lvl = 55, gives = { "expertise", "sta" }, slot = "flask", want = 5, fx = "+30 Sta; -2% dodged/parried in Hyjal zones" },
-    [274276] = { sec = "elixir", lvl = 55, gives = { "haste", "sta" }, slot = "flask", want = 5, fx = "+30 Sta; +2% haste in Hyjal zones" },
+    [274274] = { sec = "elixir", lvl = 55, gives = { "crit", "sta" }, slot = "flask", kind = "zoneFlask", want = 5, fx = "+30 Sta; +2% crit in Hyjal zones" },
+    [274273] = { sec = "elixir", lvl = 55, gives = { "hit", "sta" }, slot = "flask", kind = "zoneFlask", want = 5, fx = "+30 Sta; +2% hit in Hyjal zones" },
+    [274275] = { sec = "elixir", lvl = 55, gives = { "expertise", "sta" }, slot = "flask", kind = "zoneFlask", want = 5, fx = "+30 Sta; -2% dodged/parried in Hyjal zones" },
+    [274276] = { sec = "elixir", lvl = 55, gives = { "haste", "sta" }, slot = "flask", kind = "zoneFlask", want = 5, fx = "+30 Sta; +2% haste in Hyjal zones" },
     -- Casters (Wowhead Forever warlock guides). Every elixir stacks with every other in Forever.
     [247754] = { sec = "elixir", lvl = 1, gives = { "sp" }, line = "arcaneElixir", tier = 1, fx = "+5 spell damage · 30 min" },
     [250342] = { sec = "elixir", lvl = 25, gives = { "sp" }, line = "arcaneElixir", tier = 2, fx = "+15 spell damage · 30 min" },
@@ -264,7 +279,7 @@ SR.ITEMS = {
     [7964] = { sec = "weapon", lvl = 25, gives = { "dmg" }, line = "sharpen", tier = 4, weapon = "blade", fx = "+6 damage · 30 min · blades" },
     [12404] = { sec = "weapon", lvl = 35, gives = { "dmg" }, line = "sharpen", tier = 5, weapon = "blade", fx = "+8 damage · 30 min · blades" },
     -- Elemental goes on any melee weapon (Forever tooltip; the Wowhead ret guide: "works on any weapon type").
-    [18262] = { sec = "weapon", lvl = 50, gives = { "crit" }, line = "sharpen", tier = 6, weapon = "melee", fx = "+2% crit · 30 min · any melee weapon" },
+    [18262] = { sec = "weapon", lvl = 50, gives = { "crit" }, line = "sharpen", tier = 6, tops = "weight", weapon = "melee", fx = "+2% crit · 30 min · any melee weapon" },
     [3239] = { sec = "weapon", lvl = 1, gives = { "dmg" }, line = "weight", tier = 1, weapon = "blunt", fx = "+2 damage · 30 min · blunt" },
     [3240] = { sec = "weapon", lvl = 5, gives = { "dmg" }, line = "weight", tier = 2, weapon = "blunt", fx = "+3 damage · 30 min · blunt" },
     [3241] = { sec = "weapon", lvl = 15, gives = { "dmg" }, line = "weight", tier = 3, weapon = "blunt", fx = "+4 damage · 30 min · blunt" },

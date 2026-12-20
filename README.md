@@ -4,7 +4,7 @@ Every consumable your character should carry, priced on its own Auction House ta
 
 Open the Auction House and click the **Snackrun** tab along the bottom. It builds a shopping list from your class,
 talents, weapons and level: elixirs, flasks, potions, food, sharpening stones, weightstones, wizard and mana oils,
-scrolls. Hit **Scan list** to price it, then click a row to buy enough to fill your Want. Snackrun shows the exact
+scrolls. Hit **Scan List** to price it, then click a row to buy enough to fill your Want. Snackrun shows the exact
 price the Auction House quotes and buys only when you click **Buy for** that amount. Right-click a row for **Find in
 Buy** if you'd rather shop in Blizzard's tab.
 

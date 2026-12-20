@@ -13,7 +13,7 @@
 --   kind   where it sorts (SR.ORDER), when its slot or main give is not enough (zone flasks after the others)
 --   tops   another line this item also outclasses (Elemental Sharpening Stone tops the weightstones too)
 --   notFor roles that never get it in Auto (Ferocity: the tank guides want Str and Agi elixirs instead)
--- IDs at 200000 and up are new in Forever (the NEW tag). Sources: _dev/research/*.json, Forever tooltips.
+-- Sources: _dev/research/*.json, Forever tooltips.
 -- Only items you can buy on the AH belong here: nothing that binds when picked up (checked against every Forever
 -- tooltip 2026-11-24; Jujus, Blasted Lands buffs, Zanzas and Tessa's Tonic are out for that reason). No reagents or
 -- bandages either (David: "not stuff to get off the AH").

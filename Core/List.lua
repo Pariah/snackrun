@@ -114,7 +114,6 @@ local function Row(id, ctx, wants)
     return {
         id = id, item = item, sec = item.sec,
         core = wants and SR.Match(item, wants) == true or false,
-        new = id >= 200000,
         at = lvl > ctx.realLevel and lvl or nil,
         bags = bags, coming = SR.Incoming(id, bags), want = want, wantSet = set,
     }

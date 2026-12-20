@@ -35,7 +35,6 @@ end
 --------------------------------------------------------------------------------
 local TAGS = {
     core = { "CORE", C.bone, C.boneLine },
-    new = { "NEW", C.accent, C.accentLine },
 }
 
 local function Tag(parent)
@@ -129,7 +128,7 @@ local function NewRow(parent)
 
     r.name = T.Text(r, "semibold", 12.5, C.text)
     r.name:SetPoint("TOPLEFT", r.iconFrame, "TOPRIGHT", 9, -1)
-    r.tags = { Tag(r), Tag(r), Tag(r) }
+    r.tags = { Tag(r), Tag(r) }
     r.sub = T.Text(r, "medium", 11, C.dim)
     r.sub:SetPoint("BOTTOMLEFT", r.iconFrame, "BOTTOMRIGHT", 9, 1)
     r.sub:SetPoint("RIGHT", r, "RIGHT", NAME_RIGHT, 0)
@@ -187,7 +186,6 @@ local function PaintRow(r, d, striped, prices)
     -- Tags after the name; the name gives way (truncates) before the tags do.
     local list = {}
     if d.core then list[#list + 1] = TAGS.core end
-    if d.new then list[#list + 1] = TAGS.new end
     if d.at then list[#list + 1] = { "AT " .. d.at, C.amber, C.amberLine } end
     local tagsW = 0
     for i, tag in ipairs(r.tags) do

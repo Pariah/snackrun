@@ -16,10 +16,12 @@ SR.ROLES = {
         str = 1, ap = 1, crit = 1, hit = 1, expertise = 1, dmg = 1, heal = 1,
         agi = 2, hp = 2, sta = 2, haste = 2, freedom = 2,
     },
-    -- Physical tank (Protection): survival first, Strength/AP/weapon damage for threat (Wowhead Forever prot guide).
+    -- Physical tank (Prot warrior, Bear): survival first, Strength/AP/weapon damage for threat. The Wowhead Forever prot
+    -- guide (2026-12-18 raid tables, same as the bear guide's) marks Agility (Mongoose), Natural Precision (`expertise`)
+    -- and Gift of Arthas (`arthas`) highly important; Minor Force (`force`) and Troll's Blood are minor optimizations.
     tank = {
-        sta = 1, hp = 1, armor = 1, heal = 1, str = 1, ap = 1, dmg = 1,
-        agi = 2, hit = 2, crit = 2, regen = 2, freedom = 2,
+        sta = 1, hp = 1, armor = 1, heal = 1, str = 1, ap = 1, dmg = 1, agi = 1, expertise = 1, arthas = 1,
+        hit = 2, crit = 2, regen = 2, freedom = 2, force = 2,
     },
     -- Spell caster (warlocks first; meant for mages too). Core is what the Wowhead Forever warlock guides put in their
     -- "Quick Picks by Level": spell power potions, elixirs, oils and food, Mageblood, healing potions. Their prose

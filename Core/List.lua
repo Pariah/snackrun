@@ -127,9 +127,8 @@ function SR.BuildAuto(ctx)
         if not skip and SR.Match(item, wants) ~= nil and ClassOK(item, ctx) and WeaponOK(item, ctx)
             and Usable(item, ctx, ctx.level) then
             picked[#picked + 1] = id
-            for _, line in ipairs({ item.line, item.tops }) do
-                if (item.tier or 0) > (best[line] or -1) then best[line] = item.tier or 0 end
-            end
+            local line = item.line
+            if line and (item.tier or 0) > (best[line] or -1) then best[line] = item.tier or 0 end
         end
     end
     local rows = {}

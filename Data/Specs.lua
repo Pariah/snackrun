@@ -19,9 +19,11 @@ SR.ROLES = {
     -- Physical tank (Prot warrior, Bear): survival first, Strength/AP/weapon damage for threat. The Wowhead Forever prot
     -- guide (2026-12-18 raid tables, same as the bear guide's) marks Agility (Mongoose), Natural Precision (`expertise`)
     -- and Gift of Arthas (`arthas`) highly important; Minor Force (`force`) and Troll's Blood are minor optimizations.
+    -- Both tank roles (David, 2026-12-21): Magic Resistance Potion (`resist`, optional so the Chromatic flask stays out),
+    -- Dragonbreath Chili and Dragonfire Potion (`breath`, not `proc` or `combat`: those bring proc oils and more).
     tank = {
         sta = 1, staFood = 1, hp = 1, armor = 1, heal = 1, str = 1, ap = 1, dmg = 1, agi = 1, expertise = 1, arthas = 1,
-        hit = 2, crit = 2, regen = 2, freedom = 2, force = 2,
+        breath = 1, hit = 2, crit = 2, regen = 2, freedom = 2, force = 2, resist = 2,
     },
     -- Spell caster (warlocks first; meant for mages too). Core is what the Wowhead Forever warlock guides put in their
     -- "Quick Picks by Level": spell power potions, elixirs, oils and food, Mageblood, healing potions. Their prose
@@ -38,8 +40,8 @@ SR.ROLES = {
     -- Stamina food is CORE (David, 2026-12-20: tanks eat Sta food first) through its `staFood` give, so Stamina scrolls
     -- and rum stay out.
     spellTank = {
-        sp = 1, mp5 = 1, heal = 1, hp = 1, staFood = 1,
-        str = 2, agi = 2, int = 2, mana = 2, dmg = 2, freedom = 2,
+        sp = 1, mp5 = 1, heal = 1, hp = 1, staFood = 1, breath = 1,
+        str = 2, agi = 2, int = 2, mana = 2, dmg = 2, freedom = 2, resist = 2,
     },
     -- Healer (Holy paladin first, then priests; meant for shamans and druids too). Core is everything the Wowhead
     -- Forever holy guides name: mana and healing potions, mana oils, Cleric's Elixirs and teas (`healing`), Intellect
@@ -174,7 +176,7 @@ SR.CLASSES = {
             { key = "cat", name = "Cat", tree = "Feral", role = "meleeAgi",
               extra = { energy = 1, rage = 1, mana = 1, mp5 = 1, str = 1, proc = 2 } },
             -- Bear: Sta/Str food, Titans flask, Str/Agi elixirs, firewater, Phalanx/Fortitude/Defense, stones, Greater
-            -- Stoneshield, rage and healing potions; Mageblood and chili optional.
+            -- Stoneshield, rage and healing potions; Mageblood and proc oils optional.
             { key = "bear", name = "Bear", tree = "Feral", role = "tank",
               extra = { agi = 1, rage = 1, mp5 = 2, proc = 2 } },
             -- Resto guide = the Resto shaman checklist (same author layout): the priest healer setup + Troll's Blood.

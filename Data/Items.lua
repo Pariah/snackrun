@@ -11,7 +11,6 @@
 --   class  only these classes can use it        weapon "blade" | "blunt" | "melee" (any; specs with a Weapons picker)
 --   want   default Want (else the section's)    fx     the short effect line under the name
 --   kind   where it sorts (SR.ORDER), when its slot or main give is not enough (zone flasks after the others)
---   tops   another line this item also outclasses (Elemental Sharpening Stone tops the weightstones too)
 --   notFor roles that never get it in Auto (Ferocity: the tank guides want Str and Agi elixirs instead)
 -- Sources: _dev/research/*.json, Forever tooltips.
 -- Only items you can buy on the AH belong here: nothing that binds when picked up (checked against every Forever
@@ -79,7 +78,7 @@ SR.ITEMS = {
     [247755] = { sec = "elixir", lvl = 1, gives = { "force" }, line = "force", tier = 2, fx = "+1 physical damage · 1 hr" },
     [5206] = { sec = "elixir", lvl = 1, gives = { "force" }, line = "force", tier = 1, fx = "+1 physical damage · 10 min" },
     [13510] = { sec = "elixir", lvl = 50, gives = { "hp" }, slot = "flask", want = 5, fx = "+1200 health · 2 hr, through death" },
-    -- Raid-situational (the prot guide: minor optimization). Catalog only: nothing in Auto wants "resist".
+    -- Raid-situational (the prot guide: minor optimization). Catalog only: no spec has "resist" as CORE, which a flask needs.
     [13513] = { sec = "elixir", lvl = 50, gives = { "resist" }, slot = "flask", want = 5, fx = "+25 all resistances · 2 hr, through death" },
     -- Zone flasks (Hyjal, Barrow Deeps...), in Forever from 2026-12-09.
     [274274] = { sec = "elixir", lvl = 55, gives = { "crit", "sta" }, slot = "flask", kind = "zoneFlask", want = 5, fx = "+30 Sta; +2% crit in Hyjal zones" },
@@ -168,7 +167,7 @@ SR.ITEMS = {
     [4623] = { sec = "potion", lvl = 33, gives = { "armor" }, line = "stoneshield", tier = 1, fx = "+1000 armor · 90 sec" },
     [13455] = { sec = "potion", lvl = 46, gives = { "armor" }, line = "stoneshield", tier = 2, fx = "+2000 armor · 2 min" },
     [3384] = { sec = "potion", lvl = 12, gives = { "resist" }, line = "magicRes", tier = 1, fx = "+25 all resistances · 3 min" },
-    [9036] = { sec = "potion", lvl = 32, gives = { "resist" }, line = "magicRes", tier = 2, fx = "+50 all resistances · 3 min" },
+    [9036] = { sec = "potion", lvl = 32, gives = { "resist" }, line = "magicRes", tier = 2, want = 20, fx = "+50 all resistances · 3 min" },
     [6048] = { sec = "potion", lvl = 17, gives = { "absorb" }, line = "shadowProt", tier = 1, fx = "Absorbs 675–1125 shadow" },
     [13459] = { sec = "potion", lvl = 48, gives = { "absorb" }, line = "shadowProt", tier = 2, fx = "Absorbs 1950–3250 shadow" },
     [6049] = { sec = "potion", lvl = 23, gives = { "absorb" }, line = "fireProt", tier = 1, fx = "Absorbs 975–1625 fire" },
@@ -179,9 +178,10 @@ SR.ITEMS = {
     [13458] = { sec = "potion", lvl = 48, gives = { "absorb" }, line = "natureProt", tier = 2, fx = "Absorbs 1950–3250 nature" },
     [13461] = { sec = "potion", lvl = 48, gives = { "absorb" }, fx = "Absorbs 1950–3250 arcane" },
     [13460] = { sec = "potion", lvl = 48, gives = { "absorb" }, fx = "Absorbs 1950–3250 holy" },
-    -- Forever combat potions (prot warrior and bear guides, no importance given): situational, catalog only.
+    -- Forever combat potions (prot warrior and bear guides, no importance given): situational, catalog only,
+    -- except Dragonfire for tanks (David, 2026-12-21).
     [250950] = { sec = "potion", lvl = 30, gives = { "combat" }, fx = "Your bleeds spread to a nearby enemy · 20 sec" },
-    [250953] = { sec = "potion", lvl = 35, gives = { "combat" }, fx = "280 fire in a cone, then burning" },
+    [250953] = { sec = "potion", lvl = 35, gives = { "combat", "breath" }, want = 20, fx = "280 fire in a cone, then burning" },
     [250951] = { sec = "potion", lvl = 45, gives = { "combat" }, fx = "Thrown cloud of Caustic Smog · 12 sec" },
     -- Twice a Major Healing Potion up front, 75% of it back as damage over time.
     [241650] = { sec = "potion", lvl = 60, gives = { "combat" }, fx = "3281–3719 health, 75% of it lost over time" },
@@ -264,7 +264,7 @@ SR.ITEMS = {
     [267341] = { sec = "food", lvl = 55, gives = { "speed" }, slot = "fed", fx = "+15% run speed in Hyjal" },
     [7676] = { sec = "food", lvl = 5, gives = { "energy" }, class = ROGUE_DRUID, fx = "100 energy · 5 min cooldown" },
     -- Not Well Fed: stacks with it.
-    [12217] = { sec = "food", lvl = 25, gives = { "proc" }, fx = "Melee hits may breathe fire · 10 min" },
+    [12217] = { sec = "food", lvl = 25, gives = { "proc", "breath" }, want = 20, fx = "Melee hits may breathe fire · 10 min" },
     [4540] = { sec = "food", lvl = 1, gives = { "eat" }, line = "bread", tier = 1, fx = "59 health over 18 sec" },
     [4541] = { sec = "food", lvl = 5, gives = { "eat" }, line = "bread", tier = 2, fx = "234 health over 21 sec" },
     [4542] = { sec = "food", lvl = 15, gives = { "eat" }, line = "bread", tier = 3, fx = "531 health over 24 sec" },
@@ -279,7 +279,7 @@ SR.ITEMS = {
     [7964] = { sec = "weapon", lvl = 25, gives = { "dmg" }, line = "sharpen", tier = 4, weapon = "blade", fx = "+6 damage · 30 min · blades" },
     [12404] = { sec = "weapon", lvl = 35, gives = { "dmg" }, line = "sharpen", tier = 5, weapon = "blade", fx = "+8 damage · 30 min · blades" },
     -- Elemental goes on any melee weapon (Forever tooltip; the Wowhead ret guide: "works on any weapon type").
-    [18262] = { sec = "weapon", lvl = 50, gives = { "crit" }, line = "sharpen", tier = 6, tops = "weight", weapon = "melee", fx = "+2% crit · 30 min · any melee weapon" },
+    [18262] = { sec = "weapon", lvl = 50, gives = { "crit" }, line = "sharpen", tier = 6, weapon = "melee", fx = "+2% crit · 30 min · any melee weapon" },
     [3239] = { sec = "weapon", lvl = 1, gives = { "dmg" }, line = "weight", tier = 1, weapon = "blunt", fx = "+2 damage · 30 min · blunt" },
     [3240] = { sec = "weapon", lvl = 5, gives = { "dmg" }, line = "weight", tier = 2, weapon = "blunt", fx = "+3 damage · 30 min · blunt" },
     [3241] = { sec = "weapon", lvl = 15, gives = { "dmg" }, line = "weight", tier = 3, weapon = "blunt", fx = "+4 damage · 30 min · blunt" },

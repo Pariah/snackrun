@@ -71,7 +71,6 @@ SR.ITEMS = {
     [3382] = { sec = "elixir", lvl = 1, gives = { "regen" }, line = "trollsBlood", tier = 1, fx = "2 health / 5 sec · 1 hr" },
     [3388] = { sec = "elixir", lvl = 15, gives = { "regen" }, line = "trollsBlood", tier = 2, fx = "6 health / 5 sec · 1 hr" },
     [3826] = { sec = "elixir", lvl = 26, gives = { "regen" }, line = "trollsBlood", tier = 3, fx = "12 health / 5 sec · 1 hr" },
-    [20004] = { sec = "elixir", lvl = 53, gives = { "regen" }, line = "trollsBlood", tier = 4, fx = "20 health / 5 sec · 1 hr" },
     -- Tanks (Wowhead Forever prot warrior and bear guides): attackers may catch a disease that adds 8 damage taken.
     [9088] = { sec = "elixir", lvl = 38, gives = { "arthas" }, fx = "+10 shadow res; attackers take +8 damage · 1 hr" },
     -- Same buff; the elixir lasts an hour, the root ten minutes.
@@ -157,7 +156,6 @@ SR.ITEMS = {
     [250942] = { sec = "potion", lvl = 45, gives = { "ap" }, line = "frenzy", tier = 5, fx = "+56 AP · 30 sec" },
     [250943] = { sec = "potion", lvl = 55, gives = { "ap" }, line = "frenzy", tier = 6, fx = "+80 AP · 30 sec" },
     [5634] = { sec = "potion", lvl = 20, gives = { "freedom" }, line = "freeAction", tier = 1, fx = "Stun and snare immune · 30 sec" },
-    [20008] = { sec = "potion", lvl = 47, gives = { "freedom" }, line = "livingAction", tier = 1, fx = "Breaks stuns and snares · 5 sec" },
     [3387] = { sec = "potion", lvl = 45, gives = { "immune" }, fx = "Immune to physical · 6 sec" },
     [2459] = { sec = "potion", lvl = 5, gives = { "speed" }, fx = "+50% run speed · 15 sec" },
     [3823] = { sec = "potion", lvl = 23, gives = { "invis" }, line = "invis", tier = 1, fx = "Lesser invisibility · 15 sec" },

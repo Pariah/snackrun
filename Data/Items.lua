@@ -99,7 +99,6 @@ SR.ITEMS = {
     [9179] = { sec = "elixir", lvl = 37, gives = { "int" }, line = "intElixir", tier = 3, fx = "+25 Int · 1 hr" },
     [250339] = { sec = "elixir", lvl = 5, gives = { "mp5" }, line = "mageblood", tier = 1, fx = "3 mana / 5 sec · 30 min" },
     [250340] = { sec = "elixir", lvl = 25, gives = { "mp5" }, line = "mageblood", tier = 2, fx = "6 mana / 5 sec · 30 min" },
-    [20007] = { sec = "elixir", lvl = 40, gives = { "mp5" }, line = "mageblood", tier = 3, fx = "12 mana / 5 sec · 1 hr" },
     [250341] = { sec = "elixir", lvl = 55, gives = { "mp5" }, line = "mageblood", tier = 4, fx = "20 mana / 5 sec · 30 min" },
     [250336] = { sec = "elixir", lvl = 55, gives = { "mp5", "regen" }, fx = "10 mana + 9 health / 5 sec · 30 min" },
     -- Paladins (Wowhead Forever paladin guides).

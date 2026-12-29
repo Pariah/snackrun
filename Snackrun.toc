@@ -5,8 +5,13 @@
 ## Version: 0.1.0
 ## Category: Auction House
 ## IconTexture: Interface\AddOns\Snackrun\Media\Textures\Vial64
+## Dependencies: Xlibris
 ## SavedVariables: SnackrunDB
 ## SavedVariablesPerCharacter: SnackrunCharDB
+## X-Xlibris: module
+## X-Xlibris-Accent: 9EDB52
+## X-Xlibris-Logo: Vial
+## X-Xlibris-Slash: /snack
 
 # Core: namespace, saved data, events
 Core\Init.lua

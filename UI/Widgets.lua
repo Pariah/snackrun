@@ -1,28 +1,20 @@
--- Snackrun's small widget kit, Ledger style. Green only marks focus, the current choice and changed values.
+-- Snackrun's widgets: Xlibris's shared kit (Scroll, Confirm, Tip, Window) plus its own.
 --   W.Button(parent, text, o)        o: width, height, style ("default" | "ghost" | "strong"), icon, onClick, tip
 --   W.OpenMenu(anchor, entries, o)   popup menu; entries { text, right, onClick, checked, header, sep, disabled }
 --   W.Picker(parent, key, w)         the rail's two-line dropdown control (small caps key + value + chevron)
 --   W.NumberBox(parent, w, onCommit) the Want box; :SetValue(n, changed) paints a green edge when changed
 --   W.Check(parent, onClick)         a square checkbox; :SetOn(bool)
 --   W.Field(parent, w, placeholder, icon, onChange)   a text box (search)
---   W.Segmented(parent, options, get, set)            pill group; options { {key, text} }
---   W.Scroll(parent)                 scroll frame; .content is the child to fill, :SetContentHeight(h)
---   W.Brand(frame, w, h, logoX, size, ver)   ruled-paper brand block: double margin, hairlines, ghost vial, logo
+--   W.Segmented(parent, options, get, set)            pill group, slimmer than the kit's; options { {key, text} }
+--   W.Brand(frame, w, h, logoX, size, ver)   brand block with the big ghost vial (the Auction House panel's too)
 local _, SR = ...
 local T = SR.Theme
 local C = T.C
 
-local W = {}
+local W = Xlibris.Widgets(T, "Snackrun")
 SR.W = W
 
-function W.Tip(owner, text, anchor)
-    if not text then return end
-    GameTooltip:SetOwner(owner, anchor or "ANCHOR_TOP")
-    if type(text) == "function" then text(GameTooltip) else GameTooltip:SetText(text, 1, 1, 1, 1, true) end
-    GameTooltip:Show()
-end
-
-local function HideTip() GameTooltip:Hide() end
+local HideTip = W.HideTip
 
 --------------------------------------------------------------------------------
 -- Buttons
@@ -129,7 +121,7 @@ local function MenuRow(i)
     it.right:SetJustifyH("RIGHT")
     it.rule = it:CreateTexture(nil, "ARTWORK")
     it.rule:SetColorTexture(T.RGBA(C.line))
-    it.rule:SetHeight(T.Px(it))
+    T.Hairline(it.rule)
     it.rule:SetPoint("LEFT", 2, 0)
     it.rule:SetPoint("RIGHT", -2, 0)
     it:SetScript("OnEnter", function(self)
@@ -370,69 +362,20 @@ function W.Segmented(parent, options, get, set)
 end
 
 --------------------------------------------------------------------------------
--- Scroll area with a thin thumb. Wheel scrolls 3 rows' worth.
---------------------------------------------------------------------------------
-function W.Scroll(parent)
-    local sf = CreateFrame("ScrollFrame", nil, parent)
-    local content = CreateFrame("Frame", nil, sf)
-    content:SetSize(1, 1)
-    sf:SetScrollChild(content)
-    sf.content = content
-    local bar = CreateFrame("Frame", nil, sf)
-    bar:SetPoint("TOPRIGHT", -3, -3)
-    bar:SetPoint("BOTTOMRIGHT", -3, 3)
-    bar:SetWidth(4)
-    -- The thumb shape lives on its own frame so it can move.
-    local thumbFrame = CreateFrame("Frame", nil, bar)
-    thumbFrame:SetWidth(4)
-    local shape = T.Round(thumbFrame, 2, C.track, "OVERLAY")
-    sf.contentHeight = 0
-    local function Layout()
-        local h, view = sf.contentHeight, sf:GetHeight()
-        content:SetWidth(sf:GetWidth())
-        local range = math.max(0, h - view)
-        if sf:GetVerticalScroll() > range then sf:SetVerticalScroll(range) end
-        local show = range > 0 and view > 0
-        shape:SetShown(show)
-        thumbFrame:SetShown(show)
-        if show then
-            local th = math.max(24, view * view / h)
-            local pos = (view - 6 - th) * (sf:GetVerticalScroll() / range)
-            thumbFrame:SetHeight(th)
-            thumbFrame:ClearAllPoints()
-            thumbFrame:SetPoint("TOP", bar, "TOP", 0, -pos)
-        end
-    end
-    function sf:SetContentHeight(h)
-        self.contentHeight = h
-        content:SetHeight(math.max(h, 1))
-        Layout()
-    end
-    sf:EnableMouseWheel(true)
-    sf:SetScript("OnMouseWheel", function(self, delta)
-        local range = math.max(0, self.contentHeight - self:GetHeight())
-        self:SetVerticalScroll(math.min(range, math.max(0, self:GetVerticalScroll() - delta * 120)))
-        Layout()
-    end)
-    sf:SetScript("OnSizeChanged", Layout)
-    return sf
-end
-
---------------------------------------------------------------------------------
 -- Brand block: double green margin rule, two hairlines from 30% across, the ghost vial in the corner, logo + word.
 --------------------------------------------------------------------------------
 function W.Brand(frame, width, h, logoX, wordSize, version)
     local function V(x)
         local t = frame:CreateTexture(nil, "BORDER")
         t:SetColorTexture(T.RGBA(C.accent, 0.30))
-        t:SetWidth(T.Px(frame))
+        T.Hairline(t, true)
         t:SetPoint("TOPLEFT", x, 0)
         t:SetPoint("BOTTOMLEFT", x, 0)
     end
     V(12); V(14)
     for _, y in ipairs({ 20, 41 }) do
         local t = frame:CreateTexture(nil, "BORDER")
-        t:SetHeight(T.Px(frame))
+        T.Hairline(t)
         t:SetColorTexture(1, 1, 1, 1)
         t:SetGradient("HORIZONTAL", CreateColor(1, 1, 1, 0), CreateColor(1, 1, 1, 0.035))
         t:SetPoint("TOPLEFT", frame, "TOPLEFT", width * 0.3, -y)

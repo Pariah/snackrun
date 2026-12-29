@@ -20,8 +20,9 @@ Every class: rogues, warriors, warlocks, paladins, priests, mages, shamans, drui
 
 ## Install
 
-Copy the `Snackrun` folder into `World of Warcraft/_forever_/Interface/AddOns/`. Type `/snack` in game for options.
+Needs **Xlibris** (the look and window it shares with its sibling addons). Copy the `Xlibris` and `Snackrun` folders into
+`World of Warcraft/_forever_/Interface/AddOns/`, then restart the game. Type `/snack` in game for options.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Bundled fonts and icons keep their own licences, see [THIRD_PARTY.md](THIRD_PARTY.md).
+MIT, see [LICENSE](LICENSE). Bundled icons keep their own licences, see [THIRD_PARTY.md](THIRD_PARTY.md).

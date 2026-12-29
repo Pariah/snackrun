@@ -1,5 +1,6 @@
 ## Interface: 16001
-## Title: |cff9edb52Snack|rrun
+## Title: |cff7ba7e6Xlibris|r Snackrun
+## Group: Xlibris
 ## Notes: Every consumable your class, spec and level should carry, priced on its own Auction House tab.
 ## Author: Xpariah
 ## Version: 0.1.0

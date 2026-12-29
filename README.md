@@ -20,7 +20,7 @@ Every class: rogues, warriors, warlocks, paladins, priests, mages, shamans, drui
 
 ## Install
 
-Needs **Xlibris** (the look and window it shares with its sibling addons). Copy the `Xlibris` and `Snackrun` folders into
+Needs [**Xlibris**](https://github.com/Pariah/xlibris) (the look and window it shares with its sibling addons). Copy the `Xlibris` and `Snackrun` folders into
 `World of Warcraft/_forever_/Interface/AddOns/`, then restart the game. Type `/snack` in game for options.
 
 ## License

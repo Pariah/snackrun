@@ -15,7 +15,7 @@
 -- Sources: _dev/research/*.json, Forever tooltips.
 -- Only items you can buy on the AH belong here: nothing that binds when picked up (checked against every Forever
 -- tooltip 2026-11-24; Jujus, Blasted Lands buffs, Zanzas and Tessa's Tonic are out for that reason). No reagents or
--- bandages either (David: "not stuff to get off the AH").
+-- bandages either (David: "not stuff to get off the AH"), and no stat scrolls (David, 2026-12-31; mage scrolls stay).
 local _, SR = ...
 
 SR.SECTIONS = {
@@ -23,7 +23,7 @@ SR.SECTIONS = {
     { key = "potion", name = "Potions", want = 10 },
     { key = "food", name = "Food", want = 40 },
     { key = "weapon", name = "Weapon", want = 10 },
-    { key = "buff", name = "Scrolls & Buffs", want = 10 },
+    { key = "buff", name = "Buffs", want = 10 },
     { key = "boom", name = "Explosives", want = 40 },
 }
 
@@ -295,23 +295,7 @@ SR.ITEMS = {
     [3824] = { sec = "weapon", lvl = 24, gives = { "proc" }, line = "procOil", tier = 1, fx = "15% on hit: Shadow Bolt · 30 min" },
     [3829] = { sec = "weapon", lvl = 30, gives = { "proc" }, line = "procOil", tier = 1, fx = "10% on hit: Frostbolt · 30 min" },
 
-    ----------------------------------------------------------------------------------------------- Scrolls & buffs
-    [3012] = { sec = "buff", lvl = 10, gives = { "agi" }, line = "scrollAgi", tier = 1, fx = "+5 Agi · 30 min" },
-    [1477] = { sec = "buff", lvl = 25, gives = { "agi" }, line = "scrollAgi", tier = 2, fx = "+9 Agi · 30 min" },
-    [4425] = { sec = "buff", lvl = 40, gives = { "agi" }, line = "scrollAgi", tier = 3, fx = "+13 Agi · 30 min" },
-    [10309] = { sec = "buff", lvl = 55, gives = { "agi" }, line = "scrollAgi", tier = 4, fx = "+17 Agi · 30 min" },
-    [954] = { sec = "buff", lvl = 10, gives = { "str" }, line = "scrollStr", tier = 1, fx = "+5 Str · 30 min" },
-    [2289] = { sec = "buff", lvl = 25, gives = { "str" }, line = "scrollStr", tier = 2, fx = "+9 Str · 30 min" },
-    [4426] = { sec = "buff", lvl = 40, gives = { "str" }, line = "scrollStr", tier = 3, fx = "+13 Str · 30 min" },
-    [10310] = { sec = "buff", lvl = 55, gives = { "str" }, line = "scrollStr", tier = 4, fx = "+17 Str · 30 min" },
-    [3013] = { sec = "buff", lvl = 1, gives = { "armor" }, line = "scrollArmor", tier = 1, fx = "+60 armor · 30 min" },
-    [1478] = { sec = "buff", lvl = 15, gives = { "armor" }, line = "scrollArmor", tier = 2, fx = "+120 armor · 30 min" },
-    [4421] = { sec = "buff", lvl = 30, gives = { "armor" }, line = "scrollArmor", tier = 3, fx = "+180 armor · 30 min" },
-    [10305] = { sec = "buff", lvl = 45, gives = { "armor" }, line = "scrollArmor", tier = 4, fx = "+240 armor · 30 min" },
-    [1180] = { sec = "buff", lvl = 5, gives = { "sta" }, line = "scrollSta", tier = 1, fx = "+4 Sta · 30 min" },
-    [1711] = { sec = "buff", lvl = 20, gives = { "sta" }, line = "scrollSta", tier = 2, fx = "+8 Sta · 30 min" },
-    [4422] = { sec = "buff", lvl = 35, gives = { "sta" }, line = "scrollSta", tier = 3, fx = "+12 Sta · 30 min" },
-    [10307] = { sec = "buff", lvl = 50, gives = { "sta" }, line = "scrollSta", tier = 4, fx = "+16 Sta · 30 min" },
+    ----------------------------------------------------------------------------------------------- Buffs
     [12820] = { sec = "buff", lvl = 45, gives = { "ap" }, line = "firewater", tier = 1, want = 20, fx = "+35 AP · 20 min · same buff as Juju Might" },
     [246948] = { sec = "buff", lvl = 45, gives = { "ap" }, line = "firewater", tier = 1, fx = "+35 AP · 20 min · same buff as Winterfall" },
     [21151] = { sec = "buff", lvl = 1, gives = { "sta" }, line = "rum", tier = 2, slot = "drunk", fx = "+15 Sta · 15 min · drunk" },

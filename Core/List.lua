@@ -68,10 +68,11 @@ end
 --------------------------------------------------------------------------------
 -- Matching
 --------------------------------------------------------------------------------
--- What this spec wants: its role, then the class extras, then the spec's own extras. Returns { give = weight }.
+-- What this spec wants: what everyone gets, its role, then the class extras, then the spec's own extras. Returns { give = weight }.
 function SR.Wants(ctx)
     local w = {}
     local role = ctx.spec and SR.ROLES[ctx.spec.role]
+    for k, v in pairs(SR.EVERYONE) do w[k] = v end
     for k, v in pairs(role or {}) do w[k] = v end
     for k, v in pairs(ctx.cls and ctx.cls.extra or {}) do w[k] = v end
     for k, v in pairs(ctx.spec and ctx.spec.extra or {}) do w[k] = v end
@@ -367,7 +368,9 @@ end
 
 function SR.ProfileSize(name)
     local n = 0
-    for _ in pairs(SR.char.profiles[name] and SR.char.profiles[name].items or {}) do n = n + 1 end
+    for id in pairs(SR.char.profiles[name] and SR.char.profiles[name].items or {}) do
+        if SR.ITEMS[id] then n = n + 1 end -- a saved item may have left the catalog since
+    end
     return n
 end
 

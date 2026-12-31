@@ -6,6 +6,10 @@
 -- Adding a class: one CLASSES entry, a role if none fits, and any items it needs.
 local _, SR = ...
 
+-- Every class and spec gets these, before its role. Swiftness Potion (David, 2026-12-31): optional, because CORE would
+-- let the zone run speed foods take the Well Fed slot.
+SR.EVERYONE = { speed = 2 }
+
 SR.ROLES = {
     meleeAgi = {
         agi = 1, ap = 1, crit = 1, hit = 1, expertise = 1, dmg = 1, heal = 1,
@@ -37,7 +41,7 @@ SR.ROLES = {
     -- (potions, Arcane elixirs, wizard oil, food), Mageblood, Greater Fortitude and healing potions; its prose ranks
     -- Strength and Agility elixirs as "offensive utility" after spell power, so those are optional (their food never
     -- takes Well Fed). Int elixirs, mana potions and the Rough Sharpening Stone (before wizard oil, below 20) are optional.
-    -- Stamina food is CORE (David, 2026-12-20: tanks eat Sta food first) through its `staFood` give, so Stamina scrolls
+    -- Stamina food is CORE (David, 2026-12-20: tanks eat Sta food first) through its `staFood` give, so other Stamina items
     -- and rum stay out.
     spellTank = {
         sp = 1, mp5 = 1, heal = 1, hp = 1, staFood = 1, breath = 1,

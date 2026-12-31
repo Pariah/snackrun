@@ -34,7 +34,8 @@ SR.ORDER = {
     "flask", "zoneFlask", "fed", "heal", "mana", "rage", "rune", "mender", "energy",
     "str", "agi", "ap", "crit", "hit", "expertise", "haste", "dmg", "hp", "sta", "staFood", "drunk", "armor",
     "arthas", "regen", "force", "proc", "sp", "shadow", "fire", "frost", "nature", "holy", "spellCrit", "imbue", "imbueCrit", "int",
-    "familiar", "mp5", "spirit", "healing", "maxMana", "manaOil", "freedom", "immune", "speed", "invis", "cleanse",
+    "familiar", "mp5", "spirit", "healing", "maxMana", "manaOil", "freedom", "immune", "speed", "waterWalk", "waterBreath",
+    "invis", "cleanse",
     "detect", "resist", "absorb", "slaying", "combat", "eat", "boom",
 }
 
@@ -157,6 +158,9 @@ SR.ITEMS = {
     [5634] = { sec = "potion", lvl = 20, gives = { "freedom" }, line = "freeAction", tier = 1, fx = "Stun and snare immune · 30 sec" },
     [3387] = { sec = "potion", lvl = 45, gives = { "immune" }, fx = "Immune to physical · 6 sec" },
     [2459] = { sec = "potion", lvl = 5, gives = { "speed" }, fx = "+50% run speed · 15 sec" },
+    [8827] = { sec = "potion", lvl = 24, gives = { "waterWalk" }, fx = "Walk on water · 30 min" },
+    [5996] = { sec = "potion", lvl = 8, gives = { "waterBreath" }, line = "waterBreath", tier = 1, fx = "Breathe underwater · 30 min" },
+    [18294] = { sec = "potion", lvl = 35, gives = { "waterBreath" }, line = "waterBreath", tier = 2, fx = "Breathe underwater · 1 hr" },
     [3823] = { sec = "potion", lvl = 23, gives = { "invis" }, line = "invis", tier = 1, fx = "Lesser invisibility · 15 sec" },
     [9172] = { sec = "potion", lvl = 37, gives = { "invis" }, line = "invis", tier = 2, fx = "Invisibility · 18 sec" },
     [9030] = { sec = "potion", lvl = 32, gives = { "cleanse" }, fx = "Removes a magic, curse, poison or disease effect / 5 sec" },
@@ -256,7 +260,7 @@ SR.ITEMS = {
     [249874] = { sec = "food", lvl = 25, gives = { "spirit" }, line = "smoothie", tier = 4, slot = "fed", fx = "1679 mana, +10 Spirit" },
     [249875] = { sec = "food", lvl = 35, gives = { "spirit" }, line = "smoothie", tier = 5, slot = "fed", fx = "2394 mana, +15 Spirit" },
     [249876] = { sec = "food", lvl = 45, gives = { "spirit" }, line = "smoothie", tier = 6, slot = "fed", fx = "3525 mana, +20 Spirit" },
-    -- Zone run speed only: catalog items (nothing in Auto wants "speed", and they would take the Well Fed slot).
+    -- Zone run speed only: catalog items ("speed" is only optional in Auto, so they never take the Well Fed slot).
     [733] = { sec = "food", lvl = 5, gives = { "speed" }, slot = "fed", fx = "+15% run speed in Westfall" },
     [267341] = { sec = "food", lvl = 55, gives = { "speed" }, slot = "fed", fx = "+15% run speed in Hyjal" },
     [7676] = { sec = "food", lvl = 5, gives = { "energy" }, class = ROGUE_DRUID, fx = "100 energy · 5 min cooldown" },

@@ -6,9 +6,9 @@
 -- Adding a class: one CLASSES entry, a role if none fits, and any items it needs.
 local _, SR = ...
 
--- Every class and spec gets these, before its role. Swiftness Potion (David, 2026-12-31): optional, because CORE would
--- let the zone run speed foods take the Well Fed slot.
-SR.EVERYONE = { speed = 2 }
+-- Every class and spec gets these, before its role. Swiftness Potion and the water draughts (David, 2026-12-31):
+-- optional; a CORE `speed` would let the zone run speed foods take the Well Fed slot.
+SR.EVERYONE = { speed = 2, waterWalk = 2, waterBreath = 2 }
 
 SR.ROLES = {
     meleeAgi = {
